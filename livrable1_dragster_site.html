@@ -1,1 +1,343 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071322">
+<title>Livrable 01 — Aérodynamisme automobile</title>
+<style>
+:root{--bg:#06111f;--bg2:#0a1c30;--cyan:#76e6ff;--blue:#5ba7ff;--white:#f4f8ff;--muted:#a9bdd1;--glass:rgba(220,240,255,.085);--line:rgba(183,225,255,.2);--green:#73e6c1;--amber:#ffd58c;--red:#ff9eae}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body:before{content:"";position:fixed;inset:-10%;z-index:0;background:radial-gradient(ellipse at 12% 18%,rgba(28,114,181,.28),transparent 35%),radial-gradient(ellipse at 88% 76%,rgba(0,200,255,.13),transparent 32%),linear-gradient(130deg,#050c17,#08182b 55%,#06111f);pointer-events:none}
+body:after{content:"";position:fixed;inset:0;z-index:0;opacity:.13;background-image:linear-gradient(rgba(138,196,231,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(138,196,231,.12) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 85%,transparent);pointer-events:none}
+#stage{position:relative;z-index:1;width:100vw;height:100dvh;overflow:hidden}
+.slide{position:absolute;inset:0;padding:clamp(24px,4vw,64px) clamp(24px,5vw,78px) 90px;display:none;flex-direction:column;gap:clamp(14px,2vh,24px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#427f9b transparent;animation:enter .48s cubic-bezier(.2,.8,.2,1)}
+.slide.active{display:flex}@keyframes enter{from{opacity:0;transform:translateY(12px) scale(.995)}to{opacity:1;transform:none}}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--cyan);font-size:clamp(10px,.8vw,13px);letter-spacing:.2em;text-transform:uppercase;font-weight:800}.kicker:before{content:"";width:28px;height:1px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,6.1vw,88px);line-height:.98;letter-spacing:-.055em;font-weight:760;max-width:950px}h2{font-size:clamp(28px,3.8vw,52px);line-height:1.04;letter-spacing:-.04em;font-weight:740}h3{font-size:clamp(16px,1.5vw,21px);line-height:1.15;letter-spacing:-.02em}p{font-size:clamp(13px,1.18vw,17px);line-height:1.55;color:#d4e2f0}.lead{font-size:clamp(17px,1.6vw,23px);line-height:1.45;color:#d7eaff;max-width:900px}.muted{color:var(--muted)}.cyan{color:var(--cyan)}.small{font-size:12px;line-height:1.5;color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#92b7cd;font-weight:800}
+.glass{background:linear-gradient(145deg,rgba(220,244,255,.13),rgba(150,205,245,.045));border:1px solid var(--line);border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 16px 42px rgba(0,0,0,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.grid{display:grid;gap:14px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.card{padding:clamp(16px,1.7vw,24px);min-width:0}.card p{margin-top:9px}.card .tag{display:inline-flex;margin-top:12px;padding:5px 9px;border-radius:20px;background:rgba(100,220,255,.1);border:1px solid rgba(100,220,255,.2);color:#a7efff;font-size:11px;font-weight:700}
+.hero{min-height:100%;justify-content:center;position:relative}.hero:after{content:"";position:absolute;right:-5%;bottom:8%;width:50vw;height:42vh;border-radius:50%;background:radial-gradient(ellipse,rgba(45,180,255,.17),transparent 67%);filter:blur(18px);pointer-events:none}.hero-title{position:relative;z-index:2;max-width:1000px}.hero-title h1 span{display:block;color:var(--cyan);text-shadow:0 0 34px rgba(60,200,255,.25)}.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;position:relative;z-index:2}.pill{padding:9px 14px;border:1px solid rgba(160,218,250,.24);border-radius:999px;background:rgba(198,231,255,.08);font-size:12px;color:#d8eafa}.hero-car{position:absolute;right:2%;bottom:11%;width:min(53vw,790px);opacity:.94;filter:drop-shadow(0 26px 26px rgba(0,0,0,.4));z-index:1}
+.two-col{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(16px,2vw,28px);align-items:stretch;min-height:0}.visual-panel{padding:15px;display:flex;align-items:center;justify-content:center;min-height:250px;overflow:hidden}.visual-panel svg{width:100%;height:auto;max-height:390px}.callout{border-left:3px solid var(--cyan);padding:11px 15px;background:rgba(95,203,255,.07);border-radius:0 13px 13px 0;color:#d9efff;font-size:14px;line-height:1.5}
+.metric{font-size:clamp(28px,3.2vw,44px);font-weight:800;letter-spacing:-.04em;color:var(--cyan);line-height:1}.metric small{font-size:14px;color:#cde0ef;font-weight:600;letter-spacing:0}.number{font-variant-numeric:tabular-nums}.formula{font-size:clamp(22px,3vw,40px);font-weight:750;letter-spacing:-.035em;color:#f2fbff}.formula sub{font-size:.55em}.formula .accent{color:var(--cyan)}
+.force-list{display:grid;gap:10px}.force-item{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:rgba(215,239,255,.055);border:1px solid rgba(187,221,245,.12)}.force-symbol{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:11px;background:rgba(104,207,255,.12);color:var(--cyan);font-weight:900}.force-item p{font-size:13px;margin-top:3px}
+.bar-row{display:grid;grid-template-columns:150px 1fr 54px;gap:12px;align-items:center;margin:15px 0}.bar-label{font-size:13px;color:#e3effa}.bar-track{height:13px;background:rgba(180,220,248,.12);border-radius:20px;overflow:hidden}.bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#4d9fff,#79eeff);box-shadow:0 0 16px rgba(80,202,255,.3)}.bar-value{font-size:14px;color:var(--cyan);font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:14px}.comparison .card{padding:14px}.comparison svg{width:100%;height:auto;display:block;margin:6px 0 10px}.badge-type{display:inline-flex;padding:5px 9px;border-radius:10px;background:rgba(112,215,255,.12);color:#a9edff;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.range-wrap{display:grid;gap:10px;margin-top:14px}.range-wrap label{display:flex;justify-content:space-between;font-size:13px;color:#c8dcec}.range-wrap input[type=range]{width:100%;accent-color:#70e1ff}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.result{padding:12px;border-radius:15px;background:rgba(105,201,255,.09);border:1px solid rgba(105,201,255,.17)}.result strong{display:block;font-size:clamp(19px,2vw,26px);color:var(--cyan);font-variant-numeric:tabular-nums}.result span{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#a6bfd2}
+.source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.source{display:flex;gap:13px;align-items:flex-start;padding:15px 17px;text-decoration:none;color:inherit;transition:.2s}.source:hover{transform:translateY(-3px);border-color:rgba(116,225,255,.55);background:rgba(190,230,255,.13)}.source-icon{width:38px;height:38px;border-radius:12px;background:rgba(105,212,255,.12);display:grid;place-items:center;color:var(--cyan);font-weight:900;flex:0 0 auto}.source strong{font-size:14px;display:block}.source span{display:block;font-size:12px;line-height:1.45;color:#aac0d2;margin-top:4px}.source em{display:inline-block;margin-top:7px;font-size:11px;color:var(--cyan);font-style:normal}
+.bottom-nav{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:12px 22px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(0deg,rgba(3,10,19,.94),rgba(3,10,19,.68),transparent);pointer-events:none}.bottom-nav>*{pointer-events:auto}.nav-left,.nav-right{display:flex;gap:8px;align-items:center}.nav-btn{width:42px;height:42px;border-radius:14px;border:1px solid rgba(166,222,255,.23);background:rgba(197,230,255,.09);color:#eaf8ff;font-size:18px;cursor:pointer;transition:.2s}.nav-btn:hover{background:rgba(104,210,255,.2);border-color:rgba(112,230,255,.65)}.nav-btn:disabled{opacity:.3;cursor:not-allowed}.progress-wrap{display:flex;align-items:center;gap:12px}.progress{width:min(18vw,240px);height:3px;background:rgba(205,232,255,.18);border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#4d9fff,#8cf3ff);transition:width .35s}.counter{font-size:12px;color:#a9c1d3;min-width:48px;text-align:right;font-variant-numeric:tabular-nums}.dots{display:flex;gap:5px;align-items:center}.dots button{border:0;width:5px;height:5px;border-radius:8px;padding:0;background:rgba(204,231,248,.3);cursor:pointer;transition:.2s}.dots button.active{width:19px;background:var(--cyan);box-shadow:0 0 10px rgba(91,220,255,.5)}
+.source-note{margin-top:auto;display:flex;justify-content:space-between;gap:12px;color:#8da9bf;font-size:10px;line-height:1.3}.source-note a{color:#8feaff;text-decoration:none}.source-note a:hover{text-decoration:underline}.top-mark{position:fixed;top:17px;right:24px;z-index:18;font-size:10px;letter-spacing:.16em;color:rgba(177,211,235,.42);font-weight:900;text-transform:uppercase;pointer-events:none}
+@media(max-width:850px){.grid.three,.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.visual-panel{min-height:200px}.hero-car{width:75vw;right:-5%;bottom:10%;opacity:.55}.slide{padding-bottom:100px}.source-grid{grid-template-columns:1fr}.comparison{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid.two,.grid.three,.grid.four{grid-template-columns:1fr}.comparison{grid-template-columns:1fr}.bar-row{grid-template-columns:100px 1fr 44px}.dots{display:none}.bottom-nav{padding:8px 12px 12px}.nav-btn{width:38px;height:38px}.progress{width:28vw}.slide{padding:28px 18px 90px}.hero-car{width:110vw;right:-30%;bottom:12%;opacity:.35}.source-note{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{html,body{overflow:visible;background:#071322}#stage{height:auto;overflow:visible}.slide{display:flex!important;position:relative;min-height:100vh;page-break-after:always;overflow:hidden;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bottom-nav,.top-mark{display:none!important}}
+</style>
+</head>
+<body>
+<div class="top-mark">STI2D · ÉTUDE AÉRODYNAMIQUE</div>
+<main id="stage">
+<!-- 01 -->
+<section class="slide active hero" data-title="Introduction">
+  <div class="hero-title">
+    <div class="kicker">Livrable 01 · Décodage du cahier des charges</div>
+    <h1>Comprendre<br><span>l’aérodynamisme</span><br>d’une voiture.</h1>
+    <p class="lead" style="margin-top:22px">Étudier l’écoulement de l’air, les forces qu’il exerce et les formes de carrosserie qui permettent de réduire la résistance à l’avancement.</p>
+    <div class="hero-meta">
+      <span class="pill">Projet : conception d’une voiture aérodynamique</span>
+      <span class="pill">Groupe : Noah · Mathys · Fatima</span>
+      <span class="pill">Première STI2D</span>
+    </div>
+  </div>
+  <svg class="hero-car" viewBox="0 0 900 390" role="img" aria-label="Illustration vectorielle d'une voiture profilée traversant des filets d'air">
+    <defs><linearGradient id="carpaint" x1="0" x2="1"><stop stop-color="#5ca6d8"/><stop offset=".48" stop-color="#e4f7ff"/><stop offset="1" stop-color="#5b9ed4"/></linearGradient><linearGradient id="glass" x1="0" x2="1"><stop stop-color="#183a58"/><stop offset="1" stop-color="#54a6d0"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <g fill="none" stroke="#65dfff" stroke-width="2" opacity=".55"><path d="M15 90H390Q520 90 640 160H865"/><path d="M0 130H320Q470 130 590 185H900"/><path d="M40 170H275Q430 170 540 210H880"/><path d="M0 280H900" opacity=".3"/></g>
+    <path d="M115 253 Q165 239 223 218 L310 153 Q358 116 441 116 L590 123 Q647 129 700 184 L786 208 Q822 220 839 248 L830 272 L767 280 Q758 223 710 223 Q663 223 654 281 L333 281 Q325 223 274 223 Q224 223 216 280 L145 278Z" fill="url(#carpaint)" stroke="#bceeff" stroke-width="3"/>
+    <path d="M323 156 Q360 128 438 129 L575 135 Q623 139 671 187 L468 187 L353 187Z" fill="url(#glass)" stroke="#d7f4ff" stroke-width="2"/>
+    <path d="M468 136V188M575 139L620 188" stroke="#b7e9ff" stroke-width="2" opacity=".65"/>
+    <path d="M128 249H816" stroke="#244d6b" stroke-width="5" opacity=".6"/>
+    <circle cx="275" cy="278" r="47" fill="#071322" stroke="#bceeff" stroke-width="5"/><circle cx="275" cy="278" r="23" fill="#5a96bd" stroke="#e1f8ff" stroke-width="3"/><circle cx="710" cy="278" r="47" fill="#071322" stroke="#bceeff" stroke-width="5"/><circle cx="710" cy="278" r="23" fill="#5a96bd" stroke="#e1f8ff" stroke-width="3"/>
+    <path d="M112 249L82 249M839 248L867 248" stroke="#8beaff" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+  </svg>
+  <div class="source-note"><span>Étude documentaire et notions de mécanique des fluides appliquées à l’automobile.</span><span>27.11.2026</span></div>
+</section>
+<!-- 02 -->
+<section class="slide" data-title="Objectif du livrable">
+  <div class="kicker">01 / Cadrage</div><h2>Pourquoi étudier<br><span class="cyan">l’aérodynamisme</span> ?</h2>
+  <p class="lead">Une voiture doit déplacer l’air qui se trouve devant elle. La forme de sa carrosserie détermine en partie la résistance rencontrée, sa consommation ou son autonomie, et sa stabilité.</p>
+  <div class="grid three" style="margin-top:8px">
+    <article class="glass card"><div class="metric">01</div><h3 style="margin-top:12px">Réduire la résistance</h3><p>Limiter la force qui s’oppose à l’avancement pour demander moins d’énergie au moteur.</p></article>
+    <article class="glass card"><div class="metric">02</div><h3 style="margin-top:12px">Garder la stabilité</h3><p>Maîtriser la portance, la déportance et les effets d’un vent latéral afin de conserver l’adhérence et le contrôle.</p></article>
+    <article class="glass card"><div class="metric">03</div><h3 style="margin-top:12px">Concilier les contraintes</h3><p>Associer aérodynamisme, habitabilité, refroidissement, visibilité, sécurité et esthétique.</p></article>
+  </div>
+  <div class="callout">Le but n’est pas seulement d’obtenir un Cx faible : il faut aussi prendre en compte la surface frontale et l’équilibre des forces verticales et latérales.</div>
+  <div class="source-note"><span>Problématique du livrable : comprendre les phénomènes avant de choisir une forme de carrosserie.</span><span>02 / 14</span></div>
+</section>
+<!-- 03 -->
+<section class="slide" data-title="Définir l'aérodynamisme">
+  <div class="kicker">02 / Notion fondamentale</div><h2>Définir <span class="cyan">l’aérodynamisme</span></h2>
+  <div class="two-col">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <p class="lead">L’aérodynamique est la branche de la physique qui étudie l’écoulement de l’air autour des objets et les forces que cet écoulement exerce sur eux.</p>
+      <div class="glass card"><h3>Appliquée à une voiture</h3><p>Quand le véhicule avance, l’air se partage autour de la carrosserie, longe les surfaces, contourne les roues et se réorganise derrière le véhicule. Cet écoulement provoque des pressions, des frottements et des turbulences.</p></div>
+      <div class="callout">Une carrosserie aérodynamique guide l’air de façon plus régulière et limite les pertes d’énergie liées à la résistance de l’air.</div>
+    </div>
+    <div class="glass visual-panel">
+      <svg viewBox="0 0 650 350" role="img" aria-label="Filets d'air contournant la carrosserie d'une voiture">
+        <defs><linearGradient id="bodyA" x1="0" x2="1"><stop stop-color="#5596c6"/><stop offset=".5" stop-color="#dff7ff"/><stop offset="1" stop-color="#4384b8"/></linearGradient><marker id="arrA" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#78e8ff" stroke-width="1.3"/></marker></defs>
+        <g fill="none" stroke="#65dfff" stroke-width="2" marker-end="url(#arrA)" opacity=".8"><path d="M20 95H220Q270 95 310 140H625"/><path d="M15 140H175Q230 140 270 167H620"/><path d="M20 190H175Q220 190 265 190H620"/><path d="M15 240H180Q230 240 285 218H620"/><path d="M30 285H240Q285 285 322 252H610"/></g>
+        <path d="M130 228Q165 222 209 205L270 155Q302 130 363 131L466 137Q512 142 543 188L595 204Q610 211 614 231L600 244H552Q546 208 512 208Q476 208 470 246H271Q263 207 226 207Q190 207 184 246H137Z" fill="url(#bodyA)" stroke="#d9f5ff" stroke-width="2.5"/>
+        <path d="M279 158Q311 139 361 140L462 145Q490 149 515 183H310Z" fill="#17405f" stroke="#a9eaff" stroke-width="2"/>
+        <circle cx="226" cy="244" r="31" fill="#081725" stroke="#c5edff" stroke-width="4"/><circle cx="512" cy="244" r="31" fill="#081725" stroke="#c5edff" stroke-width="4"/>
+        <text x="30" y="38" fill="#a9edff" font-size="15" font-weight="700">AIR EN MOUVEMENT</text><text x="430" y="315" fill="#a9bed1" font-size="13">Écoulement autour de la carrosserie</text>
+      </svg>
+    </div>
+  </div>
+  <div class="source-note"><span>Source de cours : STI2D Érembert, « Design automobile — notions d’aérodynamique ».</span><a href="https://www.sti2d-erembert.fr/itec_t/projet/design/02.htm" target="_blank" rel="noopener">Consulter le cours ↗</a></div>
+</section>
+<!-- 04 -->
+<section class="slide" data-title="Composantes des efforts">
+  <div class="kicker">03 / Forces aérodynamiques</div><h2>Les composantes des <span class="cyan">efforts aérodynamiques</span></h2>
+  <div class="two-col">
+    <div class="glass visual-panel">
+      <svg viewBox="0 0 650 420" role="img" aria-label="Schéma des forces longitudinales, verticales et latérales appliquées à une voiture">
+        <defs><marker id="fwd" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6" fill="none" stroke="#7fe9ff" stroke-width="1.5"/></marker><marker id="fback" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6" fill="none" stroke="#ffb2bd" stroke-width="1.5"/></marker><marker id="fup" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6" fill="none" stroke="#80edc6" stroke-width="1.5"/></marker></defs>
+        <path d="M75 310H560" stroke="#8aa9bf" stroke-width="2" opacity=".5"/><path d="M130 265Q168 257 216 231L273 186Q302 164 366 165L462 170Q501 175 529 217L565 235Q576 243 580 264L565 277H515Q508 244 475 244Q442 244 435 279H252Q245 244 211 244Q178 244 171 278H132Z" fill="#8ac9e9" fill-opacity=".78" stroke="#d5f4ff" stroke-width="2.5"/><path d="M280 188Q310 172 365 174L456 178Q483 182 508 214H309Z" fill="#173e5a" stroke="#bbecff" stroke-width="2"/><circle cx="211" cy="276" r="27" fill="#071522" stroke="#d4f4ff" stroke-width="4"/><circle cx="475" cy="276" r="27" fill="#071522" stroke="#d4f4ff" stroke-width="4"/>
+        <path d="M510 130H280" stroke="#ff9eae" stroke-width="5" marker-end="url(#fback)"/><text x="355" y="112" fill="#ffb6c1" font-size="16" font-weight="800">Fx · TRAÎNÉE</text>
+        <path d="M370 260V78" stroke="#80edc6" stroke-width="5" marker-end="url(#fup)"/><text x="385" y="75" fill="#9bf3d5" font-size="15" font-weight="800">Fz · PORTANCE</text>
+        <path d="M110 350L250 350" stroke="#7fe9ff" stroke-width="4" marker-end="url(#fwd)"/><text x="100" y="382" fill="#9feeff" font-size="14" font-weight="800">X · AVANCEMENT</text>
+        <path d="M525 330L575 360" stroke="#9caeff" stroke-width="4" marker-end="url(#fwd)"/><text x="410" y="390" fill="#c1cfff" font-size="14" font-weight="800">Fy · VENT LATÉRAL</text>
+      </svg>
+    </div>
+    <div class="force-list">
+      <div class="force-item"><div class="force-symbol">Fx</div><div><h3>Force longitudinale : traînée</h3><p>Elle agit dans l’axe de déplacement et s’oppose à l’avancement de la voiture.</p></div></div>
+      <div class="force-item"><div class="force-symbol">Fz</div><div><h3>Force verticale : portance / déportance</h3><p>La portance tend à soulever le véhicule ; la déportance le plaque au sol et peut améliorer l’adhérence.</p></div></div>
+      <div class="force-item"><div class="force-symbol">Fy</div><div><h3>Force latérale</h3><p>Elle apparaît notamment avec un vent de côté et peut dévier la trajectoire ou perturber la stabilité.</p></div></div>
+      <div class="callout">Ces trois composantes décrivent les forces principales. Elles dépendent de la vitesse de l’air, de la forme et de l’orientation du véhicule.</div>
+    </div>
+  </div>
+  <div class="source-note"><span>Convention du schéma : Fx vers l’arrière, Fz vers le haut pour la portance ; la déportance est de sens opposé.</span><span>ADILCA, pages 6–7.</span></div>
+</section>
+<!-- 05 -->
+<section class="slide" data-title="Définition de la traînée">
+  <div class="kicker">04 / Résistance de l’air</div><h2>Définir la <span class="cyan">traînée</span></h2>
+  <p class="lead">La traînée aérodynamique est la force exercée par l’air sur la voiture et dirigée à l’opposé de son mouvement relatif dans l’air.</p>
+  <div class="grid two" style="flex:1">
+    <article class="glass card"><div class="eyebrow">01 · Traînée de forme</div><h3 style="margin-top:8px">Différence de pression</h3><p>La pression exercée sur l’avant de la carrosserie et le pare-brise s’oppose au déplacement. La forme générale du nez et de l’arrière influence cette résistance.</p></article>
+    <article class="glass card"><div class="eyebrow">02 · Traînée de frottement</div><h3 style="margin-top:8px">Air qui glisse sur la carrosserie</h3><p>L’air visqueux frotte le long des surfaces de la voiture. L’état de surface et la longueur des zones en contact avec l’écoulement influencent ce phénomène.</p></article>
+    <article class="glass card"><div class="eyebrow">03 · Traînée de turbulence</div><h3 style="margin-top:8px">Tourbillons et décollement</h3><p>Les rétroviseurs, roues, poignées, essuie-glaces, antennes et arêtes peuvent perturber l’écoulement et créer un sillage tourbillonnaire.</p></article>
+    <article class="glass card"><div class="eyebrow">04 · Traînée interne</div><h3 style="margin-top:8px">Air qui traverse le véhicule</h3><p>Une partie de l’air entre dans la carrosserie pour le refroidissement, l’alimentation du moteur ou la ventilation. Cette circulation crée aussi des pertes.</p></article>
+  </div>
+  <div class="source-note"><span>Les quatre phénomènes sont distingués dans le document ADILCA, page 4.</span><a href="https://www.adilca.com/AERODYNAMIQUE_AUTOMOBILE.pdf" target="_blank" rel="noopener">Lire le document ADILCA ↗</a></div>
+</section>
+<!-- 06 -->
+<section class="slide" data-title="Paramètres de la traînée">
+  <div class="kicker">05 / Ce qui fait varier la traînée</div><h2>Les paramètres de définition<br>de la <span class="cyan">traînée</span></h2>
+  <div class="glass card" style="text-align:center;padding:clamp(18px,2.4vw,32px)">
+    <div class="eyebrow">Équation de la traînée aérodynamique</div>
+    <div class="formula" style="margin-top:10px">F<sub>D</sub> = <span class="accent">½</span> · ρ · V<sub>rel</sub><sup>2</sup> · S · C<sub>x</sub></div>
+    <p class="small" style="margin-top:7px">Formule usuelle en automobile : F<sub>D</sub> en newtons (N), V<sub>rel</sub> en m/s, S en m².</p>
+  </div>
+  <div class="grid four">
+    <article class="glass card"><div class="metric">ρ</div><h3>Masse volumique de l’air</h3><p>En kg/m³. Elle varie notamment avec la température, la pression et l’altitude.</p></article>
+    <article class="glass card"><div class="metric">V²</div><h3>Vitesse relative au carré</h3><p>En m/s. La traînée augmente très fortement avec la vitesse : deux fois plus vite donne quatre fois plus de traînée.</p></article>
+    <article class="glass card"><div class="metric">S</div><h3>Surface frontale</h3><p>En m². C’est la projection de la voiture vue de face (maître-couple). Une première approximation est largeur × hauteur.</p></article>
+    <article class="glass card"><div class="metric">Cx</div><h3>Coefficient de traînée</h3><p>Sans unité. Il caractérise l’influence de la forme et de l’écoulement autour du véhicule.</p></article>
+  </div>
+  <div class="callout">La vitesse à utiliser est la vitesse de la voiture par rapport à l’air, et non toujours sa vitesse par rapport au sol : un vent de face augmente la vitesse relative de l’air.</div>
+  <div class="source-note"><span>Sources : ADILCA, pages 2–3 ; NASA Glenn Research Center, Drag Equation.</span><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/" target="_blank" rel="noopener">Voir l’équation NASA ↗</a></div>
+</section>
+<!-- 07 -->
+<section class="slide" data-title="Définition du Cx">
+  <div class="kicker">06 / Coefficient aérodynamique</div><h2>Définir le <span class="cyan">Cx</span></h2>
+  <div class="two-col">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <p class="lead">Le Cx est le coefficient de traînée : un nombre sans dimension qui traduit l’influence de la forme du véhicule sur sa résistance à l’air.</p>
+      <div class="glass card"><div class="formula">C<sub>x</sub> = <span class="accent">F<sub>D</sub></span> / (½ · ρ · V² · S)</div><p>Il est calculé à partir de la force mesurée, de la vitesse de l’air, de sa masse volumique et de la surface de référence.</p></div>
+      <div class="grid two">
+        <div class="glass card"><div class="metric">↓ Cx</div><p>À surface frontale et conditions identiques, un Cx plus faible signifie moins de résistance à l’air.</p></div>
+        <div class="glass card"><div class="metric">Sans unité</div><p>Le Cx n’est ni une force ni une surface : c’est un coefficient de comparaison.</p></div>
+      </div>
+      <div class="callout">Attention : pour comparer la résistance globale de deux voitures, il faut regarder le produit Cx × S, pas seulement le Cx.</div>
+    </div>
+    <div class="glass visual-panel">
+      <svg viewBox="0 0 560 390" role="img" aria-label="Comparaison d'une forme plane et d'une forme profilée sous un même écoulement">
+        <defs><marker id="cxarrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#76e6ff" stroke-width="1.4"/></marker></defs>
+        <text x="34" y="40" fill="#a8d7ed" font-size="15" font-weight="800">MÊME SURFACE FRONTALE</text>
+        <g stroke="#6ddfff" stroke-width="2" fill="none" marker-end="url(#cxarrow)" opacity=".75"><path d="M25 92H510"/><path d="M25 132H510"/><path d="M25 172H510"/><path d="M25 280H510"/><path d="M25 320H510"/></g>
+        <rect x="160" y="68" width="44" height="125" rx="4" fill="#ffadba" stroke="#ffe2e7" stroke-width="2"/><text x="230" y="120" fill="#fff" font-size="19" font-weight="700">Plaque plane</text><text x="230" y="151" fill="#ffb4c0" font-size="29" font-weight="900">Cx ≈ 1</text>
+        <path d="M112 268Q143 226 226 231L277 231Q301 232 344 274L277 314H226Q143 315 112 268Z" fill="#66cfff" fill-opacity=".45" stroke="#b6f1ff" stroke-width="2.5"/><text x="365" y="276" fill="#fff" font-size="19" font-weight="700">Forme profilée</text><text x="365" y="308" fill="#8deaff" font-size="29" font-weight="900">Cx ↓</text>
+        <text x="34" y="370" fill="#9eb4c9" font-size="13">Illustration qualitative : la forme modifie l’écoulement et le sillage.</text>
+      </svg>
+    </div>
+  </div>
+  <div class="source-note"><span>ADILCA : une plaque plane face au vent est prise comme référence Cx = 1 ; NASA : définition expérimentale du Cd.</span><span>07 / 14</span></div>
+</section>
+<!-- 08 -->
+<section class="slide" data-title="Exemples de Cx">
+  <div class="kicker">07 / Quelques valeurs de référence</div><h2>Des exemples de <span class="cyan">Cx</span></h2>
+  <p class="lead">Plus le coefficient est faible, plus la forme limite la traînée à surface frontale et conditions identiques. Voici quelques repères publiés par des sources pédagogiques ou des constructeurs.</p>
+  <div class="glass card" style="flex:1">
+    <div class="bar-row"><span class="bar-label">Plaque plane</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-value">1,00</span></div>
+    <div class="bar-row"><span class="bar-label">Voiture moyenne*</span><div class="bar-track"><div class="bar-fill" style="width:30%"></div></div><span class="bar-value">≈ 0,30</span></div>
+    <div class="bar-row"><span class="bar-label">Audi 100 (1982)</span><div class="bar-track"><div class="bar-fill" style="width:30%"></div></div><span class="bar-value">0,30</span></div>
+    <div class="bar-row"><span class="bar-label">Toyota Prius (4e gén.)</span><div class="bar-track"><div class="bar-fill" style="width:24%"></div></div><span class="bar-value">0,24</span></div>
+    <div class="bar-row"><span class="bar-label">Mercedes EQS</span><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div><span class="bar-value">0,20</span></div>
+    <div class="small" style="margin-top:18px">* ADILCA indique que le Cx moyen des voitures de tourisme est proche de 0,30. Valeurs selon modèles, versions et protocoles de mesure ; elles ne suffisent pas à comparer la traînée totale sans la surface frontale.</div>
+  </div>
+  <div class="callout">Le cours STI2D Érembert donne 0,28 pour l’Audi 100 C3, tandis que la documentation historique d’Audi indique 0,30 pour l’Audi 100 de 1982. Nous affichons ici la valeur officielle Audi et signalons l’écart plutôt que de le masquer. Le cours STI2D cite aussi une maquette réduite de La Jamais Contente à Cx = 0,758 : il s’agit d’un modèle réduit, pas d’une voiture de série directement comparable.</div>
+  <div class="source-note"><span>Sources : ADILCA p. 5 ; Audi MediaCenter ; Toyota Global ; Mercedes-Benz Media.</span><span>08 / 14</span></div>
+</section>
+<!-- 09 -->
+<section class="slide" data-title="Hatchback et fastback">
+  <div class="kicker">08 / Formes de carrosserie</div><h2>Différencier <span class="cyan">hatchback</span> et <span class="cyan">fastback</span></h2>
+  <p class="lead">La forme de l’arrière modifie la manière dont l’air quitte la carrosserie. Les deux silhouettes n’organisent pas le toit et le hayon de la même façon.</p>
+  <div class="comparison">
+    <article class="glass card">
+      <span class="badge-type">Hatchback · bicorps</span>
+      <svg viewBox="0 0 520 230" role="img" aria-label="Silhouette d'une voiture hatchback avec arrière vertical">
+        <defs><linearGradient id="hatchbody" x1="0" x2="1"><stop stop-color="#4a91c4"/><stop offset=".55" stop-color="#c6ecff"/><stop offset="1" stop-color="#4383b2"/></linearGradient></defs>
+        <g fill="none" stroke="#65dfff" stroke-width="2" opacity=".55"><path d="M5 45H220Q310 45 365 79H510"/><path d="M5 78H220Q310 78 366 103H510"/><path d="M5 178H510"/></g>
+        <path d="M48 154Q76 149 121 131L176 80Q194 64 238 64H324Q360 67 386 102L420 123L420 154H390Q384 124 354 124Q325 124 319 157H170Q164 124 135 124Q105 124 100 157H52Z" fill="url(#hatchbody)" stroke="#d4f4ff" stroke-width="2.5"/>
+        <path d="M185 83Q205 70 238 70H320Q348 73 370 101H204Z" fill="#153b58" stroke="#9ce4ff" stroke-width="2"/><path d="M386 102L420 123L420 154" stroke="#153b58" stroke-width="4"/>
+        <circle cx="135" cy="154" r="25" fill="#071321" stroke="#d4f4ff" stroke-width="4"/><circle cx="354" cy="154" r="25" fill="#071321" stroke="#d4f4ff" stroke-width="4"/>
+        <path d="M425 85V151" stroke="#ffb5c3" stroke-width="2" stroke-dasharray="5 5"/><text x="435" y="95" font-size="13" fill="#ffb5c3">Arrière</text>
+      </svg>
+      <h3>Hayon arrière presque vertical</h3><p>Le toit se termine par une chute marquée et un grand hayon comprenant généralement la lunette arrière. Exemple courant : citadine compacte.</p>
+    </article>
+    <article class="glass card">
+      <span class="badge-type">Fastback · ligne fuyante</span>
+      <svg viewBox="0 0 520 230" role="img" aria-label="Silhouette d'une voiture fastback avec toit descendant jusqu'à l'arrière">
+        <defs><linearGradient id="fastbody" x1="0" x2="1"><stop stop-color="#4a91c4"/><stop offset=".55" stop-color="#c6ecff"/><stop offset="1" stop-color="#4383b2"/></linearGradient></defs>
+        <g fill="none" stroke="#65dfff" stroke-width="2" opacity=".55"><path d="M5 45H220Q310 45 390 90H510"/><path d="M5 78H220Q310 78 390 112H510"/><path d="M5 178H510"/></g>
+        <path d="M48 154Q76 149 121 131L176 80Q194 64 238 64H282Q332 68 387 116L424 137Q435 143 437 154H390Q384 124 354 124Q325 124 319 157H170Q164 124 135 124Q105 124 100 157H52Z" fill="url(#fastbody)" stroke="#d4f4ff" stroke-width="2.5"/>
+        <path d="M185 83Q205 70 238 70H278Q323 75 372 112H204Z" fill="#153b58" stroke="#9ce4ff" stroke-width="2"/><circle cx="135" cy="154" r="25" fill="#071321" stroke="#d4f4ff" stroke-width="4"/><circle cx="354" cy="154" r="25" fill="#071321" stroke="#d4f4ff" stroke-width="4"/>
+        <path d="M426 111L440 155" stroke="#80edc6" stroke-width="2" stroke-dasharray="5 5"/><text x="430" y="93" font-size="13" fill="#a7f3d9">Ligne fuyante</text>
+      </svg>
+      <h3>Toit qui descend vers l’arrière</h3><p>La ligne de toit se prolonge en pente jusqu’à l’extrémité arrière, sans rupture nette avant le coffre. Silhouette fréquente sur des coupés et certaines berlines.</p>
+    </article>
+  </div>
+  <div class="callout">À retenir : une forme fastback peut favoriser un écoulement plus progressif, mais elle n’est pas automatiquement plus aérodynamique. L’angle de pente, la largeur, le dessous de caisse et les détails de carrosserie comptent aussi.</div>
+  <div class="source-note"><span>Définitions et exemples de carrosseries : cours STI2D Érembert, section « L’arrière de la carrosserie ».</span><a href="https://www.sti2d-erembert.fr/itec_t/projet/design/02.htm" target="_blank" rel="noopener">Voir le cours ↗</a></div>
+</section>
+<!-- 10 -->
+<section class="slide" data-title="Comment améliorer une carrosserie">
+  <div class="kicker">09 / Traduction en choix de conception</div><h2>Comment concevoir une voiture<br>plus <span class="cyan">aérodynamique</span> ?</h2>
+  <div class="two-col">
+    <div class="grid two">
+      <article class="glass card"><h3>Avant arrondi et progressif</h3><p>Éviter une face avant inutilement abrupte et guider l’air autour du capot et du pare-brise.</p></article>
+      <article class="glass card"><h3>Arrière maîtrisé</h3><p>Choisir une pente et une terminaison limitant le décollement brutal et le sillage turbulent.</p></article>
+      <article class="glass card"><h3>Dessous de caisse lissé</h3><p>Réduire les obstacles sous la voiture et les écoulements désordonnés autour des organes mécaniques.</p></article>
+      <article class="glass card"><h3>Détails réduits</h3><p>Soigner les roues, rétroviseurs, poignées, joints et prises d’air pour limiter les perturbations.</p></article>
+    </div>
+    <div class="glass visual-panel">
+      <svg viewBox="0 0 600 390" role="img" aria-label="Voiture aérodynamique avec flèches indiquant le nez, le toit, le dessous de caisse et l'arrière profilé">
+        <defs><marker id="designarr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#7be7ff" stroke-width="1.3"/></marker></defs>
+        <g fill="none" stroke="#68dcff" stroke-width="2" marker-end="url(#designarr)" opacity=".7"><path d="M10 80H200Q260 80 300 125H590"/><path d="M10 118H170Q240 118 278 154H580"/><path d="M10 265H170Q235 265 295 235H585"/></g>
+        <path d="M68 244Q104 235 161 207L222 153Q255 132 320 133L420 138Q468 146 504 190L555 216Q568 224 570 244L554 258H500Q493 222 459 222Q424 222 418 260H208Q200 222 164 222Q129 222 123 260H78Z" fill="#83c9e8" fill-opacity=".82" stroke="#d8f6ff" stroke-width="3"/>
+        <path d="M234 156Q267 140 319 142L414 147Q450 150 481 185H262Z" fill="#163f5b" stroke="#abeaff" stroke-width="2"/><circle cx="164" cy="257" r="30" fill="#061321" stroke="#d3f4ff" stroke-width="4"/><circle cx="459" cy="257" r="30" fill="#061321" stroke="#d3f4ff" stroke-width="4"/>
+        <g stroke="#9df0ff" stroke-width="1.5" fill="none"><path d="M125 196L82 148L38 148"/><path d="M344 138L370 85L430 85"/><path d="M538 217L555 166L590 166"/><path d="M325 279L325 328L390 328"/></g>
+        <g fill="#a9edff" font-size="14" font-weight="700"><text x="20" y="137">Avant arrondi</text><text x="432" y="90">Toit profilé</text><text x="460" y="158">Arrière étudié</text><text x="398" y="333">Plancher lissé</text></g>
+      </svg>
+    </div>
+  </div>
+  <div class="callout">Il faut toujours trouver un compromis : les ouvertures de refroidissement, le confort, l’habitabilité et la visibilité restent indispensables.</div>
+  <div class="source-note"><span>Inspiré du cours STI2D Érembert et des leviers de réduction de traînée décrits par ADILCA.</span><span>10 / 14</span></div>
+</section>
+<!-- 11 -->
+<section class="slide" data-title="Mesurer et simuler">
+  <div class="kicker">10 / Vérifier les choix</div><h2>Comment analyser l’aérodynamisme<br>d’une <span class="cyan">voiture</span> ?</h2>
+  <div class="two-col">
+    <div class="grid two">
+      <article class="glass card"><div class="eyebrow">01 · Soufflerie</div><h3 style="margin-top:7px">Mesurer en conditions contrôlées</h3><p>Une turbine crée un flux d’air autour d’une voiture immobile. Une balance ou un dynamomètre mesure les forces exercées par l’air.</p></article>
+      <article class="glass card"><div class="eyebrow">02 · Visualisation</div><h3 style="margin-top:7px">Observer l’écoulement</h3><p>De la fumée, des fils de laine ou des traceurs rendent visibles les filets d’air, les décollements et les zones tourbillonnaires.</p></article>
+      <article class="glass card"><div class="eyebrow">03 · Simulation CFD</div><h3 style="margin-top:7px">Calculer numériquement</h3><p>Un logiciel de mécanique des fluides numérique calcule les vitesses, pressions et turbulences autour d’un modèle 3D.</p></article>
+      <article class="glass card"><div class="eyebrow">04 · Comparaison</div><h3 style="margin-top:7px">Tester plusieurs formes</h3><p>On compare les résultats dans les mêmes conditions : vitesse, surface de référence, orientation et paramètres de l’air.</p></article>
+    </div>
+    <div class="glass" style="padding:12px;display:flex;flex-direction:column;gap:10px;min-height:250px">
+      <img src="https://static.horiba.com/fileadmin/Horiba/_processed_/f/1/csm_HORIBA-Wind-Tunnel-Balance-Stellantis_1821_9a1a95c891.jpg" alt="Essai aérodynamique d'une voiture dans une soufflerie" style="width:100%;height:245px;object-fit:cover;border-radius:16px;background:#10273a" onerror="this.style.display='none';document.getElementById('photoFallback').style.display='grid'">
+      <div id="photoFallback" style="display:none;min-height:240px;place-items:center;text-align:center;color:#b9d8e9;padding:30px">Soufflerie aérodynamique : une voiture est testée face à un flux d’air contrôlé.</div>
+      <p class="small">Illustration d’un essai en soufflerie. Crédit image : HORIBA / Stellantis. <a style="color:#8feaff" href="https://www.horiba.com/tha/mobility/products/wind-tunnel-balance/" target="_blank" rel="noopener">Présentation du banc HORIBA ↗</a></p>
+    </div>
+  </div>
+  <div class="source-note"><span>ADILCA décrit la soufflerie et la mesure de la force (pages 2 et 9) ; NASA rappelle le recours à la mesure expérimentale du coefficient.</span><span>11 / 14</span></div>
+</section>
+<!-- 12 -->
+<section class="slide" data-title="Calculateur pédagogique">
+  <div class="kicker">11 / Mise en application</div><h2>Simuler l’effet de la vitesse<br>sur la <span class="cyan">traînée</span></h2>
+  <div class="two-col">
+    <div class="glass card">
+      <div class="eyebrow">Calculateur pédagogique</div>
+      <p style="margin-top:8px">Modifiez la vitesse, la surface frontale et le Cx pour observer l’effet sur la force de traînée estimée.</p>
+      <div class="range-wrap"><label for="speed">Vitesse <strong id="speedLabel">100 km/h</strong></label><input id="speed" type="range" min="20" max="160" step="5" value="100"></div>
+      <div class="range-wrap"><label for="area">Surface frontale <strong id="areaLabel">2,20 m²</strong></label><input id="area" type="range" min="1.2" max="3.2" step="0.05" value="2.2"></div>
+      <div class="range-wrap"><label for="cx">Coefficient Cx <strong id="cxLabel">0,30</strong></label><input id="cx" type="range" min="0.18" max="0.65" step="0.01" value="0.30"></div>
+      <div class="small" style="margin-top:13px">Hypothèse : masse volumique de l’air ρ = 1,225 kg/m³, sans vent. Les valeurs de surface et de Cx sont réglables et ne décrivent pas une voiture précise.</div>
+    </div>
+    <div class="glass card" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="eyebrow">Résultats estimés</div>
+      <div class="result-grid">
+        <div class="result"><strong id="dragResult">312 N</strong><span>Traînée</span></div>
+        <div class="result"><strong id="powerResult">8,7 kW</strong><span>Puissance</span></div>
+        <div class="result"><strong id="qResult">473 Pa</strong><span>Pression dynamique</span></div>
+      </div>
+      <div style="margin-top:23px"><div class="eyebrow">Comprendre la progression</div><p id="speedExplain" style="margin-top:8px">À 100 km/h, la force calculée est d’environ 312 N.</p></div>
+      <div class="callout" style="margin-top:18px">La puissance nécessaire pour vaincre la traînée vaut P = F × V. Comme la force augmente avec V², cette puissance augmente approximativement avec V³ si les autres paramètres restent constants.</div>
+    </div>
+  </div>
+  <div class="source-note"><span>Formule : F = ½ ρ V² S Cx ; puissance aérodynamique : P = F × V.</span><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/" target="_blank" rel="noopener">Référence formule NASA ↗</a></div>
+</section>
+<!-- 13 -->
+<section class="slide" data-title="Bilan et ressources">
+  <div class="kicker">12 / Conclusion du livrable</div><h2>Les idées essentielles<br>à <span class="cyan">retenir</span></h2>
+  <div class="grid two" style="flex:1">
+    <article class="glass card"><h3>1. L’aérodynamique</h3><p>Étudie l’air autour de la voiture et les forces qu’il produit.</p></article>
+    <article class="glass card"><h3>2. Les efforts</h3><p>Traînée longitudinale, portance ou déportance verticale et force latérale.</p></article>
+    <article class="glass card"><h3>3. La traînée</h3><p>Elle regroupe les effets de forme, de frottement, de turbulence et de circulation interne.</p></article>
+    <article class="glass card"><h3>4. Les paramètres</h3><p>Elle dépend de la masse volumique de l’air, de la vitesse relative au carré, de la surface frontale et du Cx.</p></article>
+    <article class="glass card"><h3>5. Le Cx</h3><p>Coefficient sans unité ; il doit être associé à la surface frontale pour comparer la résistance totale.</p></article>
+    <article class="glass card"><h3>6. La carrosserie</h3><p>Hatchback et fastback se distinguent par la forme de leur arrière, qui modifie l’écoulement et le sillage.</p></article>
+  </div>
+  <div class="callout">Objectif de conception : obtenir une carrosserie qui réduit la traînée tout en conservant une bonne stabilité, une adhérence suffisante, le refroidissement et l’usage attendu de la voiture.</div>
+  <div class="source-note"><span>Fin du Livrable 01 · Décodage du cahier des charges.</span><span>13 / 14</span></div>
+</section>
+<!-- 14 -->
+<section class="slide" data-title="Sources et liens utiles">
+  <div class="kicker">13 / Sources documentaires</div><h2>Ressources pour <span class="cyan">approfondir</span></h2>
+  <p class="lead">Les définitions et valeurs utilisées dans ce livrable proviennent des ressources de cours et des documents techniques ci-dessous. Chaque carte ouvre la source d’origine.</p>
+  <div class="source-grid" style="flex:1">
+    <a class="glass source" href="https://www.sti2d-erembert.fr/itec_t/projet/design/02.htm" target="_blank" rel="noopener"><div class="source-icon">STI</div><div><strong>STI2D Érembert — Design automobile</strong><span>Notions d’aérodynamique, Cx, formes de carrosserie hatchback / fastback, ailerons et compromis design.</span><em>Ouvrir le cours ↗</em></div></a>
+    <a class="glass source" href="https://www.adilca.com/AERODYNAMIQUE_AUTOMOBILE.pdf" target="_blank" rel="noopener"><div class="source-icon">PDF</div><div><strong>ADILCA — Aérodynamique, vitesse et résistance de l’air</strong><span>Surface frontale, quatre composantes de traînée, Cx, portance, déportance, soufflerie et relation avec la vitesse.</span><em>Consulter le PDF ↗</em></div></a>
+    <a class="glass source" href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/" target="_blank" rel="noopener"><div class="source-icon">NASA</div><div><strong>NASA Glenn — Drag Equation</strong><span>Présentation de l’équation de traînée et de ses variables : densité, vitesse, surface de référence et coefficient.</span><em>Voir l’explication ↗</em></div></a>
+    <a class="glass source" href="https://uploads.audi-mediacenter.com/system/production/uploaded_files/13466/file/d52c434bebeb3571de14cac7c11ec89c296122cf/en_Press_Information_Audi_e-tron_Aerodynamics.pdf?1544010563=&disposition=attachment" target="_blank" rel="noopener"><div class="source-icon">AUDI</div><div><strong>Audi MediaCenter — Technology Lexicon Aerodynamics</strong><span>Repères historiques de Cx : Audi 100 (0,30) et Audi A2 1.2 TDI (0,25), ainsi que l’effet de la vitesse.</span><em>Ouvrir le document ↗</em></div></a>
+    <a class="glass source" href="https://global.toyota/en/prius20th/evolution/4th/" target="_blank" rel="noopener"><div class="source-icon">TOY</div><div><strong>Toyota Global — Prius 4e génération</strong><span>Le constructeur annonce un Cx de 0,24 et décrit certains choix de silhouette et d’aérodynamique.</span><em>Voir la page Toyota ↗</em></div></a>
+    <a class="glass source" href="https://media.mercedes-benz.com/en/article/8f5324a7-83d2-417e-b593-dd64a4da86bd" target="_blank" rel="noopener"><div class="source-icon">MB</div><div><strong>Mercedes-Benz Media — EQS</strong><span>Présentation des choix aérodynamiques de l’EQS et de son Cx annoncé à 0,20 selon version.</span><em>Voir la page Mercedes ↗</em></div></a>
+  </div>
+  <div class="source-note"><span>Les chiffres de Cx dépendent de la version et du protocole d’essai ; les sources sont indiquées pour chaque valeur.</span><span>14 / 14</span></div>
+</section>
+</main>
+<div class="bottom-nav" aria-label="Navigation du diaporama">
+  <div class="nav-left"><button class="nav-btn" id="prev" aria-label="Diapositive précédente">‹</button><button class="nav-btn" id="next" aria-label="Diapositive suivante">›</button></div>
+  <div class="progress-wrap"><div class="dots" id="dots"></div><div class="progress"><span id="progressFill"></span></div><div class="counter" id="counter">01 / 13</div></div>
+  <div class="nav-right"><button class="nav-btn" id="fullscreen" aria-label="Plein écran" title="Plein écran">⛶</button><button class="nav-btn" id="print" aria-label="Imprimer ou exporter en PDF" title="Imprimer / PDF">⤓</button></div>
+</div>
+<script>
+(()=>{
+ const slides=[...document.querySelectorAll('.slide')];
+ const prev=document.getElementById('prev'),next=document.getElementById('next'),counter=document.getElementById('counter'),fill=document.getElementById('progressFill'),dots=document.getElementById('dots');
+ let index=0,touchX=0,touchY=0;
+ slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Aller à la diapositive '+(i+1)+' : '+(s.dataset.title||''));b.addEventListener('click',()=>show(i));dots.appendChild(b)});
+ function show(n){index=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>{s.classList.toggle('active',i===index);if(i===index)s.scrollTop=0});[...dots.children].forEach((d,i)=>d.classList.toggle('active',i===index));counter.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');fill.style.width=((index+1)/slides.length*100)+'%';prev.disabled=index===0;next.disabled=index===slides.length-1;document.title=(slides[index].dataset.title||'Présentation')+' — Aérodynamisme automobile'}
+ prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));
+ document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(index+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}else if(e.key==='Home'){show(0)}else if(e.key==='End'){show(slides.length-1)}else if(e.key.toLowerCase()==='f'){toggleFullscreen()}else if(e.key.toLowerCase()==='p'){window.print()}});
+ const stage=document.getElementById('stage');stage.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].screenX;touchY=e.changedTouches[0].screenY},{passive:true});stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchX,dy=e.changedTouches[0].screenY-touchY;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25)show(index+(dx<0?1:-1))},{passive:true});
+ async function toggleFullscreen(){try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){}}
+ document.getElementById('fullscreen').addEventListener('click',toggleFullscreen);document.getElementById('print').addEventListener('click',()=>window.print());
+ const speed=document.getElementById('speed'),area=document.getElementById('area'),cx=document.getElementById('cx');
+ const fmt=(n,d=0)=>n.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+ function calc(){if(!speed)return;const v=Number(speed.value),vms=v/3.6,S=Number(area.value),c=Number(cx.value),rho=1.225,q=.5*rho*vms*vms,F=q*S*c,P=F*vms;document.getElementById('speedLabel').textContent=fmt(v)+' km/h';document.getElementById('areaLabel').textContent=fmt(S,2)+' m²';document.getElementById('cxLabel').textContent=fmt(c,2);document.getElementById('dragResult').textContent=fmt(F,0)+' N';document.getElementById('powerResult').textContent=fmt(P/1000,1)+' kW';document.getElementById('qResult').textContent=fmt(q,0)+' Pa';document.getElementById('speedExplain').textContent='À '+fmt(v)+' km/h, pour S = '+fmt(S,2)+' m² et Cx = '+fmt(c,2)+', la traînée estimée est d’environ '+fmt(F,0)+' N.'}
+ [speed,area,cx].forEach(el=>el&&el.addEventListener('input',calc));calc();show(0);
+})();
+</script>
+</body>
+</html>
