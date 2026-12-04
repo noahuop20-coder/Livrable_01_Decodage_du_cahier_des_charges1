@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071322">
+<title>Concours métiers — Aérodynamicien</title>
+<style>
+:root{--bg:#06111f;--bg2:#0a1c30;--cyan:#76e6ff;--blue:#5ba7ff;--white:#f4f8ff;--muted:#a9bdd1;--glass:rgba(220,240,255,.085);--line:rgba(183,225,255,.2);--green:#73e6c1;--amber:#ffd58c;--red:#ff9eae}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body:before{content:"";position:fixed;inset:-10%;z-index:0;background:radial-gradient(ellipse at 12% 18%,rgba(28,114,181,.28),transparent 35%),radial-gradient(ellipse at 88% 76%,rgba(0,200,255,.13),transparent 32%),linear-gradient(130deg,#050c17,#08182b 55%,#06111f);pointer-events:none}
+body:after{content:"";position:fixed;inset:0;z-index:0;opacity:.13;background-image:linear-gradient(rgba(138,196,231,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(138,196,231,.12) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 85%,transparent);pointer-events:none}
+#stage{position:relative;z-index:1;width:100vw;height:100dvh;overflow:hidden}
+.slide{position:absolute;inset:0;padding:clamp(24px,4vw,64px) clamp(24px,5vw,78px) 90px;display:none;flex-direction:column;gap:clamp(14px,2vh,24px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#427f9b transparent;animation:enter .48s cubic-bezier(.2,.8,.2,1)}
+.slide.active{display:flex}@keyframes enter{from{opacity:0;transform:translateY(12px) scale(.995)}to{opacity:1;transform:none}}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--cyan);font-size:clamp(10px,.8vw,13px);letter-spacing:.2em;text-transform:uppercase;font-weight:800}.kicker:before{content:"";width:28px;height:1px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,6.1vw,88px);line-height:.98;letter-spacing:-.055em;font-weight:760;max-width:1000px}h2{font-size:clamp(28px,3.8vw,52px);line-height:1.04;letter-spacing:-.04em;font-weight:740}h3{font-size:clamp(16px,1.5vw,21px);line-height:1.15;letter-spacing:-.02em}p{font-size:clamp(13px,1.18vw,17px);line-height:1.55;color:#d4e2f0}.lead{font-size:clamp(17px,1.6vw,23px);line-height:1.45;color:#d7eaff;max-width:950px}.muted{color:var(--muted)}.cyan{color:var(--cyan)}.green{color:var(--green)}.amber{color:var(--amber)}.small{font-size:12px;line-height:1.5;color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#92b7cd;font-weight:800}
+.glass{background:linear-gradient(145deg,rgba(220,244,255,.13),rgba(150,205,245,.045));border:1px solid var(--line);border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 16px 42px rgba(0,0,0,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.grid{display:grid;gap:14px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.card{padding:clamp(16px,1.7vw,24px);min-width:0}.card p{margin-top:9px}.card .tag{display:inline-flex;margin-top:12px;padding:5px 9px;border-radius:20px;background:rgba(100,220,255,.1);border:1px solid rgba(100,220,255,.2);color:#a7efff;font-size:11px;font-weight:700}
+.hero{min-height:100%;justify-content:center;position:relative}.hero:after{content:"";position:absolute;right:-5%;bottom:8%;width:50vw;height:42vh;border-radius:50%;background:radial-gradient(ellipse,rgba(45,180,255,.17),transparent 67%);filter:blur(18px);pointer-events:none}.hero-title{position:relative;z-index:2;max-width:1000px}.hero-title h1 span{display:block;color:var(--cyan);text-shadow:0 0 34px rgba(60,200,255,.25)}.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;position:relative;z-index:2}.pill{padding:9px 14px;border:1px solid rgba(160,218,250,.24);border-radius:999px;background:rgba(198,231,255,.08);font-size:12px;color:#d8eafa}.hero-art{position:absolute;right:0%;bottom:9%;width:min(54vw,800px);opacity:.94;filter:drop-shadow(0 26px 26px rgba(0,0,0,.4));z-index:1}
+.two-col{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(16px,2vw,28px);align-items:stretch;min-height:0}.visual-panel{padding:15px;display:flex;align-items:center;justify-content:center;min-height:250px;overflow:hidden}.visual-panel svg{width:100%;height:auto;max-height:390px}.callout{border-left:3px solid var(--cyan);padding:11px 15px;background:rgba(95,203,255,.07);border-radius:0 13px 13px 0;color:#d9efff;font-size:14px;line-height:1.5}.metric{font-size:clamp(28px,3.2vw,44px);font-weight:800;letter-spacing:-.04em;color:var(--cyan);line-height:1}.metric small{font-size:14px;color:#cde0ef;font-weight:600;letter-spacing:0}.formula{font-size:clamp(22px,3vw,40px);font-weight:750;letter-spacing:-.035em;color:#f2fbff}.formula sub{font-size:.55em}.formula sup{font-size:.55em}.formula .accent{color:var(--cyan)}
+.force-list{display:grid;gap:10px}.force-item{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:rgba(215,239,255,.055);border:1px solid rgba(187,221,245,.12)}.force-symbol{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px;background:rgba(104,207,255,.12);color:var(--cyan);font-weight:900}.force-item p{font-size:13px;margin-top:3px}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:14px}.comparison .card{padding:14px}.comparison svg{width:100%;height:auto;display:block;margin:6px 0 10px}.badge-type{display:inline-flex;padding:5px 9px;border-radius:10px;background:rgba(112,215,255,.12);color:#a9edff;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.step{padding:17px 14px;min-height:160px}.step-no{font-size:28px;font-weight:850;color:var(--cyan);letter-spacing:-.06em}.step h3{margin-top:8px}.step p{font-size:12px;margin-top:7px}.timeline-line{height:2px;background:linear-gradient(90deg,#4d9fff,#80eaff);margin:3px 4px 0;opacity:.5}
+.bar-row{display:grid;grid-template-columns:150px 1fr 60px;gap:12px;align-items:center;margin:15px 0}.bar-label{font-size:13px;color:#e3effa}.bar-track{height:13px;background:rgba(180,220,248,.12);border-radius:20px;overflow:hidden}.bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#4d9fff,#79eeff);box-shadow:0 0 16px rgba(80,202,255,.3)}.bar-value{font-size:14px;color:var(--cyan);font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.source{display:flex;gap:13px;align-items:flex-start;padding:15px 17px;text-decoration:none;color:inherit;transition:.2s}.source:hover{transform:translateY(-3px);border-color:rgba(116,225,255,.55);background:rgba(190,230,255,.13)}.source-icon{width:38px;height:38px;border-radius:12px;background:rgba(105,212,255,.12);display:grid;place-items:center;color:var(--cyan);font-weight:900;flex:0 0 auto}.source strong{font-size:14px;display:block}.source span{display:block;font-size:12px;line-height:1.45;color:#aac0d2;margin-top:4px}.source em{display:inline-block;margin-top:7px;font-size:11px;color:var(--cyan);font-style:normal}
+.table-wrap{overflow-x:auto;border-radius:18px;border:1px solid rgba(183,225,255,.16);background:rgba(220,240,255,.035)}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid rgba(183,225,255,.12);font-size:13px}th{color:#aeeeff;text-transform:uppercase;letter-spacing:.09em;font-size:10px;background:rgba(104,207,255,.07)}td{color:#d5e5f1}tr:last-child td{border-bottom:0}.data-input{width:100%;min-width:95px;padding:9px 10px;border-radius:10px;border:1px solid rgba(160,218,250,.22);background:rgba(4,17,31,.65);color:#f4f8ff;font:inherit;font-size:13px;outline:none}.data-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(118,230,255,.1)}.result-chip{display:inline-block;padding:6px 10px;border-radius:10px;background:rgba(107,220,255,.1);border:1px solid rgba(107,220,255,.2);color:var(--cyan);font-weight:800;font-variant-numeric:tabular-nums;min-width:72px;text-align:center}.range-wrap{display:grid;gap:10px;margin-top:14px}.range-wrap label{display:flex;justify-content:space-between;font-size:13px;color:#c8dcec}.range-wrap input[type=range]{width:100%;accent-color:#70e1ff}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.result{padding:12px;border-radius:15px;background:rgba(105,201,255,.09);border:1px solid rgba(105,201,255,.17)}.result strong{display:block;font-size:clamp(19px,2vw,26px);color:var(--cyan);font-variant-numeric:tabular-nums}.result span{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#a6bfd2}
+.source-note{margin-top:auto;display:flex;justify-content:space-between;gap:12px;color:#8da9bf;font-size:10px;line-height:1.3}.source-note a{color:#8feaff;text-decoration:none}.source-note a:hover{text-decoration:underline}.top-mark{position:fixed;top:17px;right:24px;z-index:18;font-size:10px;letter-spacing:.16em;color:rgba(177,211,235,.42);font-weight:900;text-transform:uppercase;pointer-events:none}
+.bottom-nav{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:12px 22px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(0deg,rgba(3,10,19,.94),rgba(3,10,19,.68),transparent);pointer-events:none}.bottom-nav>*{pointer-events:auto}.nav-left,.nav-right{display:flex;gap:8px;align-items:center}.nav-btn{width:42px;height:42px;border-radius:14px;border:1px solid rgba(166,222,255,.23);background:rgba(197,230,255,.09);color:#eaf8ff;font-size:18px;cursor:pointer;transition:.2s}.nav-btn:hover{background:rgba(104,210,255,.2);border-color:rgba(112,230,255,.65)}.nav-btn:disabled{opacity:.3;cursor:not-allowed}.progress-wrap{display:flex;align-items:center;gap:12px}.progress{width:min(18vw,240px);height:3px;background:rgba(205,232,255,.18);border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#4d9fff,#8cf3ff);transition:width .35s}.counter{font-size:12px;color:#a9c1d3;min-width:48px;text-align:right;font-variant-numeric:tabular-nums}.dots{display:flex;gap:5px;align-items:center}.dots button{border:0;width:5px;height:5px;border-radius:8px;padding:0;background:rgba(204,231,248,.3);cursor:pointer;transition:.2s}.dots button.active{width:19px;background:var(--cyan);box-shadow:0 0 10px rgba(91,220,255,.5)}
+@media(max-width:950px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.visual-panel{min-height:200px}.hero-art{width:75vw;right:-5%;bottom:10%;opacity:.55}.slide{padding-bottom:100px}.source-grid{grid-template-columns:1fr}.comparison{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid.two,.grid.three,.grid.four{grid-template-columns:1fr}.comparison{grid-template-columns:1fr}.bar-row{grid-template-columns:100px 1fr 44px}.dots{display:none}.bottom-nav{padding:8px 12px 12px}.nav-btn{width:38px;height:38px}.progress{width:28vw}.slide{padding:28px 18px 90px}.hero-art{width:110vw;right:-30%;bottom:12%;opacity:.35}.source-note{font-size:9px}.steps{grid-template-columns:1fr 1fr}.result-grid{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{html,body{overflow:visible;background:#071322}#stage{height:auto;overflow:visible}.slide{display:flex!important;position:relative;min-height:100vh;page-break-after:always;overflow:hidden;print-color-adjust:exact;-webkit-print-color-adjust:exact}.bottom-nav,.top-mark{display:none!important}}
+</style>
+</head>
+<body>
+<div class="top-mark">STI2D · CONCOURS MÉTIERS · AÉRODYNAMICIEN</div>
+<main id="stage">
+<!-- 01 -->
+<section class="slide active hero" data-title="Concours métiers — Aérodynamicien">
+  <div class="hero-title">
+    <div class="kicker">Mini-projet · Concours métiers</div>
+    <h1>Imaginer une voiture.<br><span>Maîtriser l’air.</span><br>Optimiser le design.</h1>
+    <p class="lead" style="margin-top:22px">Étudier et comparer des formes de carrosserie pour comprendre comment l’aérodynamisme peut améliorer les performances d’un véhicule pensé pour la mobilité d’une famille.</p>
+    <div class="hero-meta">
+      <span class="pill">Projet : métier d’aérodynamicien</span>
+      <span class="pill">Groupe : Noah · Ilyes · Fatima · Arthur</span>
+      <span class="pill">Première STI2D</span>
+    </div>
+  </div>
+  <svg class="hero-art" viewBox="0 0 920 420" role="img" aria-label="Voiture stylisée traversée par des filets d'air">
+    <defs><linearGradient id="paintHero" x1="0" x2="1"><stop stop-color="#4c99cf"/><stop offset=".48" stop-color="#e4f7ff"/><stop offset="1" stop-color="#579acb"/></linearGradient><linearGradient id="glassHero" x1="0" x2="1"><stop stop-color="#14344f"/><stop offset="1" stop-color="#4b9fc9"/></linearGradient><filter id="glowHero"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <g fill="none" stroke="#65dfff" stroke-width="2" opacity=".55"><path d="M10 80H380Q520 80 650 150H900"/><path d="M0 125H315Q470 125 595 180H910"/><path d="M15 175H275Q430 175 550 220H910"/><path d="M0 320H920" opacity=".3"/></g>
+    <path d="M105 278Q158 260 225 231L310 158Q365 119 450 119L594 127Q660 132 713 193L800 222Q842 237 856 270L846 292L779 300Q770 239 718 239Q665 239 656 302L329 302Q320 239 267 239Q215 239 207 301L137 298Z" fill="url(#paintHero)" stroke="#c5efff" stroke-width="3"/>
+    <path d="M323 162Q367 132 449 132L581 139Q634 143 679 195L468 195L350 195Z" fill="url(#glassHero)" stroke="#d7f4ff" stroke-width="2"/><path d="M468 135V196M581 140L623 195" stroke="#b7e9ff" stroke-width="2" opacity=".65"/><path d="M118 273H833" stroke="#244d6b" stroke-width="5" opacity=".6"/>
+    <circle cx="267" cy="299" r="48" fill="#071322" stroke="#bceeff" stroke-width="5"/><circle cx="267" cy="299" r="23" fill="#5a96bd" stroke="#e1f8ff" stroke-width="3"/><circle cx="718" cy="299" r="48" fill="#071322" stroke="#bceeff" stroke-width="5"/><circle cx="718" cy="299" r="23" fill="#5a96bd" stroke="#e1f8ff" stroke-width="3"/><path d="M101 275L70 275M856 271L888 271" stroke="#8beaff" stroke-width="4" stroke-linecap="round" filter="url(#glowHero)"/>
+  </svg>
+  <div class="source-note"><span>Étude de conception · simulation numérique · prototypage · essais en soufflerie.</span><span>04.12.2026</span></div>
+</section>
+<!-- 02 -->
+<section class="slide" data-title="La problématique">
+  <div class="kicker">01 / Point de départ</div><h2>Comment faciliter la mobilité<br><span class="cyan">des membres d’une famille</span> ?</h2>
+  <p class="lead">Le projet nous place dans une démarche de conception automobile : imaginer un véhicule qui répond à un besoin de mobilité, puis étudier l’influence de sa forme sur l’écoulement de l’air.</p>
+  <div class="grid three" style="margin-top:8px">
+    <article class="glass card"><div class="metric">01</div><h3 style="margin-top:12px">Un véhicule adapté</h3><p>Réfléchir à l’usage familial : déplacements du quotidien, trajets plus longs, place à bord et besoins de transport.</p><span class="tag">Fonction d’usage</span></article>
+    <article class="glass card"><div class="metric">02</div><h3 style="margin-top:12px">Une forme efficace</h3><p>Étudier la carrosserie pour réduire la résistance de l’air et limiter l’énergie nécessaire à l’avancement.</p><span class="tag">Aérodynamisme</span></article>
+    <article class="glass card"><div class="metric">03</div><h3 style="margin-top:12px">Un compromis pertinent</h3><p>Comparer les performances avec les contraintes de style, d’habitabilité, de stabilité et de fabrication.</p><span class="tag">Conception globale</span></article>
+  </div>
+  <div class="callout">Notre étude porte principalement sur l’aérodynamisme de la carrosserie. Elle ne suffit pas, à elle seule, à démontrer qu’un véhicule répond à tous les besoins d’une famille.</div>
+  <div class="source-note"><span>Problématique officielle du mini-projet : « Comment faciliter la mobilité des membres d’une famille ? »</span><span>02 / 21</span></div>
+</section>
+<!-- 03 -->
+<section class="slide" data-title="Notre mission">
+  <div class="kicker">02 / Mission de l’équipe</div><h2>Notre objectif : <span class="cyan">mesurer avant de choisir</span></h2>
+  <div class="two-col">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <p class="lead">Nous allons comparer trois géométries : le modèle d’origine, un profil hatchback et un profil fastback.</p>
+      <div class="glass card"><h3>La démarche scientifique</h3><p>Partir d’un modèle de référence, modifier la géométrie, simuler les écoulements, calculer le Cx puis confronter les résultats à un essai réel en soufflerie.</p></div>
+      <div class="callout">Une forme qui semble plus fluide visuellement n’est pas automatiquement la plus performante : les résultats doivent être mesurés dans les mêmes conditions.</div>
+    </div>
+    <div class="glass card" style="display:flex;flex-direction:column;justify-content:center;gap:15px">
+      <div class="eyebrow">Les trois modèles étudiés</div>
+      <div class="force-item"><div class="force-symbol">A</div><div><h3>Profil d’origine</h3><p>Référence servant de base à la comparaison.</p></div></div>
+      <div class="force-item"><div class="force-symbol">B</div><div><h3>Profil hatchback</h3><p>Arrière tronqué et hayon presque vertical.</p></div></div>
+      <div class="force-item"><div class="force-symbol">C</div><div><h3>Profil fastback</h3><p>Toit prolongé par une ligne arrière plongeante.</p></div></div>
+    </div>
+  </div>
+  <div class="source-note"><span>Les profils 3D sont fournis dans les ressources du projet.</span><span>03 / 21</span></div>
+</section>
+<!-- 04 -->
+<section class="slide" data-title="Les cinq étapes du projet">
+  <div class="kicker">03 / Organisation</div><h2>Un projet en <span class="cyan">cinq étapes</span></h2>
+  <p class="lead">Chaque étape produit des éléments qui servent à la suivante : comprendre, simuler, concevoir, tester et présenter.</p>
+  <div class="steps">
+    <article class="glass step"><div class="step-no">01</div><h3>Recherche</h3><p>Comprendre le design automobile, la traînée et le Cx.</p></article>
+    <article class="glass step"><div class="step-no">02</div><h3>Simulation</h3><p>Mesurer la force du modèle d’origine sous SolidWorks.</p></article>
+    <article class="glass step"><div class="step-no">03</div><h3>Conception</h3><p>Créer et optimiser les profils hatchback et fastback.</p></article>
+    <article class="glass step"><div class="step-no">04</div><h3>Essais</h3><p>Imprimer les maquettes et les tester en soufflerie.</p></article>
+    <article class="glass step"><div class="step-no">05</div><h3>Bilan</h3><p>Comparer, expliquer les écarts et conclure.</p></article>
+  </div>
+  <div class="callout">Le diaporama final doit montrer la démarche complète et les résultats obtenus, pas seulement présenter les deux formes de carrosserie.</div>
+  <div class="source-note"><span>Organisation reprise des attendus de l’activité de projet.</span><span>04 / 21</span></div>
+</section>
+<!-- 05 -->
+<section class="slide" data-title="Qu’est-ce que l’aérodynamisme ?">
+  <div class="kicker">04 / Recherche documentaire</div><h2>Qu’est-ce que <span class="cyan">l’aérodynamisme</span> ?</h2>
+  <div class="two-col">
+    <div style="display:flex;flex-direction:column;gap:15px">
+      <p class="lead">L’aérodynamique est la branche de la physique qui étudie l’écoulement de l’air autour des objets et les forces que cet écoulement exerce sur eux.</p>
+      <div class="glass card"><h3>Appliquée à une voiture</h3><p>Lorsque la voiture avance, l’air contourne l’avant, longe le toit et les côtés, passe sous le véhicule et se réorganise derrière lui.</p></div>
+      <div class="glass card"><h3>Pourquoi la forme compte ?</h3><p>La géométrie influence la répartition des pressions, les frottements et la formation de turbulences dans le sillage.</p></div>
+      <div class="callout">Une carrosserie aérodynamique cherche à guider l’air de façon plus régulière et à limiter la résistance qui s’oppose au mouvement.</div>
+    </div>
+    <div class="glass visual-panel">
+      <svg viewBox="0 0 650 370" role="img" aria-label="Filets d’air contournant une automobile">
+        <defs><marker id="airArr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#78e8ff" stroke-width="1.3"/></marker><linearGradient id="airCar" x1="0" x2="1"><stop stop-color="#5596c6"/><stop offset=".5" stop-color="#dff7ff"/><stop offset="1" stop-color="#4384b8"/></linearGradient></defs>
+        <g fill="none" stroke="#65dfff" stroke-width="2" marker-end="url(#airArr)" opacity=".8"><path d="M15 82H220Q270 82 310 133H625"/><path d="M15 128H175Q230 128 270 157H620"/><path d="M15 187H175Q220 187 265 187H620"/><path d="M15 247H180Q230 247 285 215H620"/><path d="M15 294H240Q285 294 322 250H610"/></g>
+        <path d="M130 228Q165 222 209 205L270 155Q302 130 363 131L466 137Q512 142 543 188L595 204Q610 211 614 231L600 244H552Q546 208 512 208Q476 208 470 246H271Q263 207 226 207Q190 207 184 246H137Z" fill="url(#airCar)" stroke="#d9f5ff" stroke-width="2.5"/><path d="M279 158Q311 139 361 140L462 145Q490 149 515 183H310Z" fill="#17405f" stroke="#a9eaff" stroke-width="2"/><circle cx="226" cy="244" r="31" fill="#081725" stroke="#c5edff" stroke-width="4"/><circle cx="512" cy="244" r="31" fill="#081725" stroke="#c5edff" stroke-width="4"/><text x="28" y="35" fill="#a9edff" font-size="15" font-weight="700">AIR EN MOUVEMENT</text><text x="410" y="335" fill="#a9bed1" font-size="13">Écoulement autour de la carrosserie</text>
+      </svg>
+    </div>
+  </div>
+  <div class="source-note"><span>Notions à relever dans le document « CI_Le_design_automobile ».</span><span>05 / 21</span></div>
+</section>
+<!-- 06 -->
+<section class="slide" data-title="Les efforts aérodynamiques">
+  <div class="kicker">05 / Les forces de l’air</div><h2>Les trois grandes composantes des <span class="cyan">efforts aérodynamiques</span></h2>
+  <div class="two-col">
+    <div class="glass visual-panel">
+      <svg viewBox="0 0 650 420" role="img" aria-label="Schéma des forces aérodynamiques exercées sur une voiture">
+        <defs><marker id="fwd2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6" fill="none" stroke="#7fe9ff" stroke-width="1.5"/></marker><marker id="fback2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6" fill="none" stroke="#ffb2bd" stroke-width="1.5"/></marker><marker id="fup2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6" fill="none" stroke="#80edc6" stroke-width="1.5"/></marker></defs>
+        <path d="M75 310H560" stroke="#8aa9bf" stroke-width="2" opacity=".5"/><path d="M130 265Q168 257 216 231L273 186Q302 164 366 165L462 170Q501 175 529 217L565 235Q576 243 580 264L565 277H515Q508 244 475 244Q442 244 435 279H252Q245 244 211 244Q178 244 171 278H132Z" fill="#8ac9e9" fill-opacity=".78" stroke="#d5f4ff" stroke-width="2.5"/><path d="M280 188Q310 172 365 174L456 178Q483 182 508 214H309Z" fill="#173e5a" stroke="#bbecff" stroke-width="2"/><circle cx="211" cy="276" r="27" fill="#071522" stroke="#d4f4ff" stroke-width="4"/><circle cx="475" cy="276" r="27" fill="#071522" stroke="#d4f4ff" stroke-width="4"/>
+        <path d="M510 130H280" stroke="#ff9eae" stroke-width="5" marker-end="url(#fback2)"/><text x="355" y="112" fill="#ffb6c1" font-size="16" font-weight="800">Fx · TRAÎNÉE</text><path d="M370 260V78" stroke="#80edc6" stroke-width="5" marker-end="url(#fup2)"/><text x="385" y="75" fill="#9bf3d5" font-size="15" font-weight="800">Fz · PORTANCE</text><path d="M110 350L250 350" stroke="#7fe9ff" stroke-width="4" marker-end="url(#fwd2)"/><text x="100" y="382" fill="#9feeff" font-size="14" font-weight="800">X · AVANCEMENT</text><path d="M525 330L575 360" stroke="#9caeff" stroke-width="4" marker-end="url(#fwd2)"/><text x="410" y="390" fill="#c1cfff" font-size="14" font-weight="800">Fy · VENT LATÉRAL</text>
+      </svg>
+    </div>
+    <div class="force-list">
+      <div class="force-item"><div class="force-symbol">Fx</div><div><h3>Traînée longitudinale</h3><p>Force orientée dans l’axe du déplacement et opposée à l’avancement.</p></div></div>
+      <div class="force-item"><div class="force-symbol">Fz</div><div><h3>Portance / déportance</h3><p>La portance tend à soulever le véhicule ; la déportance tend à le plaquer au sol.</p></div></div>
+      <div class="force-item"><div class="force-symbol">Fy</div><div><h3>Force latérale</h3><p>Elle peut apparaître avec un vent de côté et perturber la trajectoire.</p></div></div>
+      <div class="callout">Attention aux axes : Fx, Fy et Fz dépendent de l’orientation du repère choisi dans le logiciel. Il faut identifier la composante parallèle au flux d’air pour mesurer la traînée.</div>
+    </div>
+  </div>
+  <div class="source-note"><span>Repère illustré : convention fréquente avec X longitudinal, Y latéral et Z vertical.</span><span>06 / 21</span></div>
+</section>
+<!-- 07 -->
+<section class="slide" data-title="La traînée aérodynamique">
+  <div class="kicker">06 / Comprendre la résistance</div><h2>Définir la <span class="cyan">traînée</span></h2>
+  <p class="lead">La traînée aérodynamique est la force exercée par l’air sur le véhicule, dans le sens opposé à son mouvement relatif dans l’air.</p>
+  <div class="grid two" style="flex:1">
+    <article class="glass card"><div class="eyebrow">01 · Traînée de forme</div><h3 style="margin-top:8px">Différences de pression</h3><p>La pression à l’avant du véhicule et la dépression dans son sillage contribuent à la résistance.</p></article>
+    <article class="glass card"><div class="eyebrow">02 · Traînée de frottement</div><h3 style="margin-top:8px">Contact avec l’air</h3><p>L’air visqueux frotte le long des surfaces de la carrosserie. L’état de surface et la surface mouillée influencent ce phénomène.</p></article>
+    <article class="glass card"><div class="eyebrow">03 · Traînée de turbulence</div><h3 style="margin-top:8px">Décollements et tourbillons</h3><p>Les ruptures de forme, les roues et les accessoires peuvent perturber l’écoulement et créer un sillage tourbillonnaire.</p></article>
+    <article class="glass card"><div class="eyebrow">04 · Traînée interne</div><h3 style="margin-top:8px">Air qui traverse le véhicule</h3><p>L’air qui entre dans la carrosserie pour le refroidissement ou la ventilation peut également provoquer des pertes.</p></article>
+  </div>
+  <div class="callout">Réduire la traînée consiste à limiter les pertes liées à la forme, aux frottements et aux perturbations de l’écoulement.</div>
+  <div class="source-note"><span>À approfondir dans le document technique ADILCA fourni en ressource complémentaire.</span><span>07 / 21</span></div>
+</section>
+<!-- 08 -->
+<section class="slide" data-title="L’équation de la traînée">
+  <div class="kicker">07 / Relation physique</div><h2>De quoi dépend la <span class="cyan">force de traînée</span> ?</h2>
+  <div class="glass card" style="text-align:center;padding:clamp(18px,2.4vw,32px)">
+    <div class="eyebrow">Équation de la traînée aérodynamique</div>
+    <div class="formula" style="margin-top:10px">F<sub>D</sub> = <span class="accent">½</span> · ρ · V<sub>rel</sub><sup>2</sup> · S · C<sub>x</sub></div>
+    <p class="small" style="margin-top:7px">F<sub>D</sub> en newtons (N) · V<sub>rel</sub> en m/s · S en m² · ρ en kg/m³</p>
+  </div>
+  <div class="grid four">
+    <article class="glass card"><div class="metric">ρ</div><h3>Masse volumique de l’air</h3><p>Elle dépend notamment de la température, de la pression et de l’altitude.</p></article>
+    <article class="glass card"><div class="metric">V²</div><h3>Vitesse relative au carré</h3><p>À paramètres constants, doubler la vitesse multiplie la traînée par quatre.</p></article>
+    <article class="glass card"><div class="metric">S</div><h3>Surface frontale</h3><p>Surface projetée du véhicule vu de face, exprimée en m².</p></article>
+    <article class="glass card"><div class="metric">Cx</div><h3>Coefficient de traînée</h3><p>Coefficient sans unité qui caractérise l’influence de la forme et de l’écoulement.</p></article>
+  </div>
+  <div class="callout">La vitesse doit être exprimée en m/s dans la formule. Pour convertir une vitesse en km/h : V (m/s) = V (km/h) ÷ 3,6.</div>
+  <div class="source-note"><span>Formule de référence utilisée pour le calcul du coefficient de traînée.</span><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/" target="_blank" rel="noopener">NASA · Drag Equation ↗</a></div>
+</section>
+<!-- 09 -->
+<section class="slide" data-title="Comprendre le coefficient Cx">
+  <div class="kicker">08 / Indicateur aérodynamique</div><h2>Que signifie le <span class="cyan">Cx</span> ?</h2>
+  <div class="two-col">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <p class="lead">Le Cx est le coefficient de traînée. C’est un nombre sans unité qui permet de caractériser la résistance aérodynamique liée à la forme d’un objet.</p>
+      <div class="glass card"><div class="formula">C<sub>x</sub> = <span class="accent">F<sub>D</sub></span> / (½ · ρ · V² · S)</div><p>On isole le Cx à partir de la force de traînée, de la masse volumique de l’air, de la vitesse et de la surface frontale.</p></div>
+      <div class="grid two"><div class="glass card"><div class="metric">↓ Cx</div><p>À conditions et surface identiques, un Cx plus faible indique une traînée plus faible.</p></div><div class="glass card"><div class="metric">Sans unité</div><p>Le Cx n’est ni une force ni une surface : c’est un coefficient.</p></div></div>
+      <div class="callout">Pour comparer la résistance globale de véhicules de tailles différentes, il faut aussi prendre en compte le produit Cx × S.</div>
+    </div>
+    <div class="glass visual-panel">
+      <svg viewBox="0 0 560 390" role="img" aria-label="Comparaison qualitative entre une plaque plane et une forme profilée">
+        <defs><marker id="cxArr3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#76e6ff" stroke-width="1.4"/></marker></defs><text x="34" y="40" fill="#a8d7ed" font-size="15" font-weight="800">MÊME SURFACE FRONTALE</text><g stroke="#6ddfff" stroke-width="2" fill="none" marker-end="url(#cxArr3)" opacity=".75"><path d="M25 92H510"/><path d="M25 132H510"/><path d="M25 172H510"/><path d="M25 280H510"/><path d="M25 320H510"/></g><rect x="160" y="68" width="44" height="125" rx="4" fill="#ffadba" stroke="#ffe2e7" stroke-width="2"/><text x="230" y="120" fill="#fff" font-size="19" font-weight="700">Plaque plane</text><text x="230" y="151" fill="#ffb4c0" font-size="29" font-weight="900">Cx ≈ 1</text><path d="M112 268Q143 226 226 231L277 231Q301 232 344 274L277 314H226Q143 315 112 268Z" fill="#66cfff" fill-opacity=".45" stroke="#b6f1ff" stroke-width="2.5"/><text x="365" y="276" fill="#fff" font-size="19" font-weight="700">Forme profilée</text><text x="365" y="308" fill="#8deaff" font-size="29" font-weight="900">Cx ↓</text><text x="34" y="370" fill="#9eb4c9" font-size="13">Illustration qualitative, pas un résultat de simulation.</text>
+      </svg>
+    </div>
+  </div>
+  <div class="source-note"><span>Le coefficient doit être calculé avec des grandeurs mesurées et des unités cohérentes.</span><span>09 / 21</span></div>
+</section>
+<!-- 10 -->
+<section class="slide" data-title="Le design influence l’écoulement">
+  <div class="kicker">09 / Design automobile</div><h2>Le design influence les <span class="cyan">performances</span></h2>
+  <p class="lead">La silhouette organise le passage de l’air autour du véhicule. Une modification locale peut changer la zone de décollement et la taille du sillage derrière la carrosserie.</p>
+  <div class="grid two" style="flex:1">
+    <article class="glass card"><div class="eyebrow">À l’avant</div><h3 style="margin-top:8px">Guider l’écoulement</h3><p>La forme du nez, du capot et du pare-brise influence la manière dont l’air se sépare autour du véhicule.</p><div class="tag">Avant progressif</div></article>
+    <article class="glass card"><div class="eyebrow">Sur le toit</div><h3 style="margin-top:8px">Contrôler la pente</h3><p>La pente du toit et de la lunette arrière influence le maintien de l’écoulement sur la partie supérieure.</p><div class="tag">Transition maîtrisée</div></article>
+    <article class="glass card"><div class="eyebrow">À l’arrière</div><h3 style="margin-top:8px">Limiter le sillage</h3><p>La façon dont l’air quitte le véhicule joue sur le décollement et les tourbillons à l’arrière.</p><div class="tag">Arrière étudié</div></article>
+    <article class="glass card"><div class="eyebrow">Sous la voiture</div><h3 style="margin-top:8px">Réduire les perturbations</h3><p>Les éléments mécaniques, les roues et les irrégularités du plancher peuvent perturber le flux sous la caisse.</p><div class="tag">Dessous de caisse</div></article>
+  </div>
+  <div class="callout">Le style ne doit pas être optimisé isolément : la forme doit aussi préserver les fonctions du véhicule et les contraintes du cahier des charges.</div>
+  <div class="source-note"><span>Réflexion demandée à l’étape 1 : lien entre design, aérodynamisme, performances et esthétique.</span><span>10 / 21</span></div>
+</section>
+<!-- 11 -->
+<section class="slide" data-title="Hatchback et fastback">
+  <div class="kicker">10 / Deux architectures de carrosserie</div><h2>Hatchback ou <span class="cyan">fastback</span> ?</h2>
+  <p class="lead">Ces deux silhouettes se distinguent surtout par la forme de leur partie arrière et la façon dont le toit rejoint l’extrémité du véhicule.</p>
+  <div class="comparison">
+    <article class="glass card"><span class="badge-type">Hatchback · bicorps</span>
+      <svg viewBox="0 0 520 230" role="img" aria-label="Silhouette hatchback avec arrière tronqué"><defs><linearGradient id="hatchGrad" x1="0" x2="1"><stop stop-color="#4a91c4"/><stop offset=".55" stop-color="#c6ecff"/><stop offset="1" stop-color="#4383b2"/></linearGradient></defs><g fill="none" stroke="#65dfff" stroke-width="2" opacity=".55"><path d="M5 45H220Q310 45 365 79H510"/><path d="M5 78H220Q310 78 366 103H510"/><path d="M5 178H510"/></g><path d="M48 154Q76 149 121 131L176 80Q194 64 238 64H324Q360 67 386 102L420 123L420 154H390Q384 124 354 124Q325 124 319 157H170Q164 124 135 124Q105 124 100 157H52Z" fill="url(#hatchGrad)" stroke="#d4f4ff" stroke-width="2.5"/><path d="M185 83Q205 70 238 70H320Q348 73 370 101H204Z" fill="#153b58" stroke="#9ce4ff" stroke-width="2"/><path d="M386 102L420 123L420 154" stroke="#153b58" stroke-width="4"/><circle cx="135" cy="154" r="25" fill="#071321" stroke="#d4f4ff" stroke-width="4"/><circle cx="354" cy="154" r="25" fill="#071321" stroke="#d4f4ff" stroke-width="4"/><path d="M425 85V151" stroke="#ffb5c3" stroke-width="2" stroke-dasharray="5 5"/><text x="435" y="95" font-size="13" fill="#ffb5c3">Arrière</text></svg>
+      <h3>Hayon arrière presque vertical</h3><p>La partie arrière est relativement courte et se termine par un hayon. L’écoulement peut se décoller à l’arrière, selon la géométrie exacte.</p>
+    </article>
+    <article class="glass card"><span class="badge-type">Fastback · ligne fuyante</span>
+      <svg viewBox="0 0 520 230" role="img" aria-label="Silhouette fastback avec toit descendant vers l'arrière"><defs><linearGradient id="fastGrad" x1="0" x2="1"><stop stop-color="#4a91c4"/><stop offset=".55" stop-color="#c6ecff"/><stop offset="1" stop-color="#4383b2"/></linearGradient></defs><g fill="none" stroke="#65dfff" stroke-width="2" opacity=".55"><path d="M5 45H220Q310 45 390 90H510"/><path d="M5 78H220Q310 78 390 112H510"/><path d="M5 178H510"/></g><path d="M48 154Q76 149 121 131L176 80Q194 64 238 64H282Q332 68 387 116L424 137Q435 143 437 154H390Q384 124 354 124Q325 124 319 157H170Q164 124 135 124Q105 124 100 157H52Z" fill="url(#fastGrad)" stroke="#d4f4ff" stroke-width="2.5"/><path d="M185 83Q205 70 238 70H278Q323 75 372 112H204Z" fill="#153b58" stroke="#9ce4ff" stroke-width="2"/><circle cx="135" cy="154" r="25" fill="#071321" stroke="#d4f4ff" stroke-width="4"/><circle cx="354" cy="154" r="25" fill="#071321" stroke="#d4f4ff" stroke-width="4"/><path d="M426 111L440 155" stroke="#80edc6" stroke-width="2" stroke-dasharray="5 5"/><text x="430" y="93" font-size="13" fill="#a7f3d9">Ligne fuyante</text></svg>
+      <h3>Toit prolongé par une pente arrière</h3><p>La ligne de toit descend progressivement vers l’arrière. La pente peut guider l’air plus longtemps, sans garantir à elle seule un Cx inférieur.</p>
+    </article>
+  </div>
+  <div class="callout">Une forme fastback n’est pas automatiquement plus aérodynamique : l’angle de pente, la largeur, le dessous de caisse et les détails de carrosserie comptent aussi.</div>
+  <div class="source-note"><span>Les deux profils doivent être évalués avec les mêmes conditions de simulation et d’essai.</span><span>11 / 21</span></div>
+</section>
+<!-- 12 -->
+<section class="slide" data-title="Le modèle d’origine">
+  <div class="kicker">11 / Étape 2 — Référence</div><h2>Commencer par le <span class="cyan">modèle d’origine</span></h2>
+  <div class="two-col">
+    <div style="display:flex;flex-direction:column;gap:13px">
+      <p class="lead">Le bloc d’origine sert de référence. Avant de modifier la géométrie, il faut mesurer son comportement dans des conditions définies.</p>
+      <div class="glass card"><h3>À vérifier avant la simulation</h3><p>• Le fichier 3D est bien importé et orienté.</p><p>• Les dimensions du modèle sont connues.</p><p>• La surface frontale de référence est mesurée.</p><p>• La vitesse et les propriétés de l’air sont définies.</p></div>
+      <div class="callout">Il faut conserver une trace des paramètres utilisés : sans eux, les résultats ne peuvent pas être reproduits ni comparés correctement.</div>
+    </div>
+    <div class="glass visual-panel">
+      <svg viewBox="0 0 600 380" role="img" aria-label="Maquette de base simplifiée dans un volume de simulation">
+        <defs><linearGradient id="blockGrad" x1="0" x2="1"><stop stop-color="#397dad"/><stop offset=".5" stop-color="#bdeaff"/><stop offset="1" stop-color="#427fae"/></linearGradient><marker id="dimArr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" stroke="#82e9ff" fill="none"/></marker></defs>
+        <path d="M75 85L440 85L535 145L535 295L170 295L75 235Z" fill="rgba(89,190,255,.045)" stroke="#76ccef" stroke-width="2" stroke-dasharray="8 7"/><path d="M75 85L170 145L535 145M170 145V295" fill="none" stroke="#76ccef" stroke-width="1.5" opacity=".65"/><path d="M188 185L410 185L455 215L455 256L233 256L188 226Z" fill="url(#blockGrad)" stroke="#d7f3ff" stroke-width="2.5"/><path d="M188 185L233 156L455 156L410 185Z" fill="#b7e6fb" stroke="#d7f3ff" stroke-width="2"/><path d="M410 185L455 156L455 215L410 256Z" fill="#4c91c2" stroke="#d7f3ff" stroke-width="2"/><path d="M95 320H493" stroke="#82e9ff" stroke-width="2" marker-end="url(#dimArr)"/><text x="210" y="345" fill="#a7eaff" font-size="14">Direction du flux d’air</text><text x="84" y="65" fill="#a7eaff" font-size="14">Volume de calcul</text>
+      </svg>
+    </div>
+  </div>
+  <div class="source-note"><span>Fichier fourni : « Profil_origine_2.0 ».</span><span>12 / 21</span></div>
+</section>
+<!-- 13 -->
+<section class="slide" data-title="Simulation sous SolidWorks">
+  <div class="kicker">12 / Étape 2 — Simulation numérique</div><h2>Simuler avec <span class="cyan">SolidWorks Flow Simulation</span></h2>
+  <p class="lead">La simulation numérique permet d’estimer les forces et d’observer l’écoulement de l’air autour du modèle 3D.</p>
+  <div class="grid three" style="flex:1">
+    <article class="glass card"><div class="metric">01</div><h3 style="margin-top:10px">Préparer le projet</h3><p>Importer le modèle, vérifier son orientation, choisir le domaine de calcul et définir le fluide.</p></article>
+    <article class="glass card"><div class="metric">02</div><h3 style="margin-top:10px">Définir les conditions</h3><p>Renseigner la vitesse d’écoulement, les conditions d’entrée et de sortie et les paramètres de l’air.</p></article>
+    <article class="glass card"><div class="metric">03</div><h3 style="margin-top:10px">Régler le maillage</h3><p>Créer le maillage de calcul et vérifier que la géométrie est suffisamment représentée.</p></article>
+    <article class="glass card"><div class="metric">04</div><h3 style="margin-top:10px">Lancer le calcul</h3><p>Exécuter la simulation et attendre que le calcul converge selon les critères retenus.</p></article>
+    <article class="glass card"><div class="metric">05</div><h3 style="margin-top:10px">Observer l’écoulement</h3><p>Afficher les lignes de courant, les zones de vitesse et les champs de pression.</p></article>
+    <article class="glass card"><div class="metric">06</div><h3 style="margin-top:10px">Relever la force</h3><p>Extraire la composante de force dans l’axe du flux pour calculer le coefficient Cx.</p></article>
+  </div>
+  <div class="callout">Pour comparer les trois modèles, conserver la même vitesse d’air, les mêmes propriétés du fluide, le même domaine et une méthode de maillage cohérente.</div>
+  <div class="source-note"><span>Livrable attendu : capture d’écran de la simulation et calcul détaillé du Cx du modèle d’origine.</span><span>13 / 21</span></div>
+</section>
+<!-- 14 -->
+<section class="slide" data-title="Calculer le Cx du modèle">
+  <div class="kicker">13 / Étape 2 — Exploitation des résultats</div><h2>Comment calculer le <span class="cyan">Cx</span> ?</h2>
+  <div class="two-col">
+    <div style="display:flex;flex-direction:column;gap:13px">
+      <div class="glass card"><div class="eyebrow">Formule à utiliser</div><div class="formula" style="margin-top:10px">C<sub>x</sub> = F<sub>D</sub> / (½ · ρ · V² · S)</div><p>F<sub>D</sub> : force de traînée (N) ; ρ : masse volumique (kg/m³) ; V : vitesse (m/s) ; S : surface frontale (m²).</p></div>
+      <div class="glass card"><h3>Ordre de calcul</h3><p>1. Convertir la vitesse en m/s si elle est donnée en km/h.</p><p>2. Relever la force dans l’axe de l’écoulement.</p><p>3. Mesurer la surface projetée de face.</p><p>4. Remplacer les valeurs dans la formule et calculer le Cx.</p></div>
+    </div>
+    <div class="glass card" style="display:flex;flex-direction:column;justify-content:center;gap:14px">
+      <div class="eyebrow">Point de vigilance — axes SolidWorks</div>
+      <div class="metric">F<sub>D</sub></div>
+      <p>Le document de consigne demande de relever « Fz ». Pourtant, le nom de l’axe dépend du repère utilisé dans votre modèle.</p>
+      <div class="callout">Si votre écoulement est aligné sur l’axe Z, la traînée peut être affichée sous Fz. Si l’écoulement est aligné sur X, elle peut être affichée sous Fx. Il faut vérifier l’orientation avant le calcul.</div>
+      <p class="small">Ne pas confondre la force de traînée avec la force verticale de portance.</p>
+    </div>
+  </div>
+  <div class="source-note"><span>La force à utiliser est la composante parallèle au mouvement relatif de l’air.</span><span>14 / 21</span></div>
+</section>
+<!-- 15 -->
+<section class="slide" data-title="Concevoir les profils hatchback">
+  <div class="kicker">14 / Étape 3 — Profil hatchback</div><h2>Concevoir et optimiser le <span class="cyan">hatchback</span></h2>
+  <div class="two-col">
+    <div style="display:flex;flex-direction:column;gap:13px">
+      <p class="lead">Le profil hatchback possède un arrière tronqué et un hayon relativement vertical. Nous devons étudier comment cette terminaison influence l’écoulement derrière le véhicule.</p>
+      <div class="glass card"><h3>Paramètres à faire varier</h3><p>• L’angle et la longueur de la partie arrière.</p><p>• La forme de la jonction toit / hayon.</p><p>• La géométrie des arêtes arrière.</p><p>• Les éléments ajoutés, uniquement s’ils sont autorisés et justifiés.</p></div>
+      <div class="callout">Créer plusieurs versions en ne modifiant qu’un nombre limité de paramètres à la fois aide à comprendre l’effet de chaque modification.</div>
+    </div>
+    <div class="glass visual-panel">
+      <svg viewBox="0 0 600 360" role="img" aria-label="Silhouette hatchback annotée avec paramètres de conception">
+        <defs><linearGradient id="hatchDetail" x1="0" x2="1"><stop stop-color="#4a91c4"/><stop offset=".55" stop-color="#c6ecff"/><stop offset="1" stop-color="#4383b2"/></linearGradient></defs><path d="M50 240Q85 229 140 207L204 148Q228 128 290 128H382Q425 132 458 185L513 210Q531 221 535 242L520 254H464Q456 217 419 217Q381 217 374 257H193Q186 217 149 217Q112 217 105 255H60Z" fill="url(#hatchDetail)" stroke="#d4f4ff" stroke-width="3"/><path d="M214 151Q237 136 291 136H378Q414 140 442 183H235Z" fill="#153b58" stroke="#9ce4ff" stroke-width="2"/><circle cx="149" cy="254" r="31" fill="#071321" stroke="#d4f4ff" stroke-width="4"/><circle cx="419" cy="254" r="31" fill="#071321" stroke="#d4f4ff" stroke-width="4"/><path d="M472 180L554 105L590 105M456 188L530 305L590 305M260 136L220 65L160 65" fill="none" stroke="#80eaff" stroke-width="1.7"/><g fill="#a9edff" font-size="13" font-weight="700"><text x="450" y="91">Terminaison</text><text x="495" y="324">Hayon / arête</text><text x="85" y="60">Pente du toit</text></g>
+      </svg>
+    </div>
+  </div>
+  <div class="source-note"><span>Livrables hatchback : 4 vues (face, profil, arrière, isométrie) · lignes de courant · surface projetée · force · calcul du Cx.</span><span>15 / 21</span></div>
+</section>
+<!-- 16 -->
+<section class="slide" data-title="Concevoir les profils fastback">
+  <div class="kicker">15 / Étape 3 — Profil fastback</div><h2>Concevoir et optimiser le <span class="cyan">fastback</span></h2>
+  <div class="two-col">
+    <div style="display:flex;flex-direction:column;gap:13px">
+      <p class="lead">Le profil fastback prolonge la ligne de toit par une pente qui descend vers l’arrière. L’objectif est de guider l’air et de limiter un décollement trop brutal.</p>
+      <div class="glass card"><h3>Paramètres à tester</h3><p>• L’angle de la pente arrière.</p><p>• La longueur de la zone plongeante.</p><p>• La forme de l’extrémité arrière.</p><p>• La présence et la géométrie d’un spoiler ou d’un aileron si le cahier des charges le permet.</p></div>
+      <div class="callout">Un aileron peut modifier la portance et la stabilité, mais il peut aussi augmenter la traînée. Il faut vérifier son effet par simulation.</div>
+    </div>
+    <div class="glass visual-panel">
+      <svg viewBox="0 0 600 360" role="img" aria-label="Silhouette fastback annotée avec pente de toit et spoiler">
+        <defs><linearGradient id="fastDetail" x1="0" x2="1"><stop stop-color="#4a91c4"/><stop offset=".55" stop-color="#c6ecff"/><stop offset="1" stop-color="#4383b2"/></linearGradient></defs><path d="M50 240Q85 229 140 207L204 148Q228 128 290 128H350Q411 132 471 202L522 222Q537 230 540 244H464Q456 217 419 217Q381 217 374 257H193Q186 217 149 217Q112 217 105 255H60Z" fill="url(#fastDetail)" stroke="#d4f4ff" stroke-width="3"/><path d="M214 151Q237 136 290 136H345Q395 142 449 198H235Z" fill="#153b58" stroke="#9ce4ff" stroke-width="2"/><circle cx="149" cy="254" r="31" fill="#071321" stroke="#d4f4ff" stroke-width="4"/><circle cx="419" cy="254" r="31" fill="#071321" stroke="#d4f4ff" stroke-width="4"/><path d="M420 139L489 78L565 78M466 195L535 303L590 303M280 135L255 65L190 65" fill="none" stroke="#80eaff" stroke-width="1.7"/><g fill="#a9edff" font-size="13" font-weight="700"><text x="468" y="62">Pente arrière</text><text x="490" y="322">Extrémité</text><text x="104" y="60">Toit profilé</text></g><path d="M470 202L490 193L495 199" stroke="#ffd58c" stroke-width="4" fill="none"/><text x="500" y="185" fill="#ffd58c" font-size="12">Spoiler</text>
+      </svg>
+    </div>
+  </div>
+  <div class="source-note"><span>Livrables fastback : 4 vues (face, profil, arrière, isométrie) · lignes de courant · surface projetée · force · calcul du Cx.</span><span>16 / 21</span></div>
+</section>
+<!-- 17 -->
+<section class="slide" data-title="Organiser les itérations">
+  <div class="kicker">16 / Étape 3 — Optimisation</div><h2>Une optimisation par <span class="cyan">itérations</span></h2>
+  <p class="lead">Chaque variante doit être testée, documentée puis comparée à la version précédente. On conserve les modifications qui améliorent le résultat sans dégrader les autres critères.</p>
+  <div class="two-col">
+    <div class="glass card">
+      <div class="eyebrow">Exemple de boucle de conception</div>
+      <div class="force-list" style="margin-top:12px">
+        <div class="force-item"><div class="force-symbol">1</div><div><h3>Créer une version</h3><p>Modifier une dimension ou un angle clairement identifié.</p></div></div>
+        <div class="force-item"><div class="force-symbol">2</div><div><h3>Lancer la simulation</h3><p>Conserver les mêmes conditions de calcul que les autres variantes.</p></div></div>
+        <div class="force-item"><div class="force-symbol">3</div><div><h3>Comparer les indicateurs</h3><p>Regarder le Cx, la force de traînée et la surface frontale.</p></div></div>
+        <div class="force-item"><div class="force-symbol">4</div><div><h3>Décider et recommencer</h3><p>Garder, modifier ou abandonner la variante selon les résultats.</p></div></div>
+      </div>
+    </div>
+    <div class="glass card">
+      <div class="eyebrow">Tableau de suivi à compléter</div>
+      <div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Version</th><th>Modification</th><th>Cx obtenu</th><th>Décision</th></tr></thead><tbody><tr><td>V0</td><td>Géométrie de départ</td><td>À mesurer</td><td>Référence</td></tr><tr><td>V1</td><td>À préciser</td><td>—</td><td>À analyser</td></tr><tr><td>V2</td><td>À préciser</td><td>—</td><td>À analyser</td></tr><tr><td>V3</td><td>À préciser</td><td>—</td><td>À analyser</td></tr></tbody></table></div>
+      <p class="small" style="margin-top:12px">Les cases ne sont pas préremplies avec des résultats : elles doivent contenir vos valeurs réellement mesurées.</p>
+    </div>
+  </div>
+  <div class="callout">Il est important de garder les fichiers des différentes versions pour pouvoir expliquer précisément ce qui a changé entre deux simulations.</div>
+  <div class="source-note"><span>Un historique clair rend la démarche de conception vérifiable.</span><span>17 / 21</span></div>
+</section>
+<!-- 18 -->
+<section class="slide" data-title="Impression 3D et soufflerie">
+  <div class="kicker">17 / Étape 4 — Prototypage expérimental</div><h2>Passer du modèle 3D à la <span class="cyan">soufflerie</span></h2>
+  <div class="two-col">
+    <div style="display:flex;flex-direction:column;gap:13px">
+      <p class="lead">Les maquettes sélectionnées sont imprimées en 3D puis testées dans la soufflerie afin de mesurer les forces exercées par l’air.</p>
+      <div class="glass card"><h3>Préparer les maquettes</h3><p>Vérifier l’échelle, les dimensions, l’état de surface et la fixation. Les modèles doivent être comparables et installés de la même façon.</p></div>
+      <div class="glass card"><h3>Réaliser les essais</h3><p>Noter la vitesse du flux, la force mesurée, l’orientation de la maquette et les conditions du test. Répéter les mesures si possible.</p></div>
+      <div class="callout">Le support de fixation, les parois de la soufflerie et l’échelle du modèle peuvent influencer la mesure. Il faut en tenir compte dans l’analyse.</div>
+    </div>
+    <div class="glass visual-panel">
+      <svg viewBox="0 0 620 390" role="img" aria-label="Maquette de voiture testée dans une soufflerie">
+        <defs><linearGradient id="tunnel" x1="0" x2="1"><stop stop-color="#16354f"/><stop offset=".5" stop-color="#0c2238"/><stop offset="1" stop-color="#173b56"/></linearGradient><marker id="windArr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" stroke="#76e6ff" fill="none"/></marker></defs>
+        <path d="M48 77L540 77L580 110V292L540 325H48Z" fill="url(#tunnel)" stroke="#72cfee" stroke-width="2.5"/><path d="M48 77L90 112V290L48 325M540 77L500 112V290L540 325" fill="none" stroke="#6eb9df" stroke-width="2" opacity=".55"/><g fill="none" stroke="#67dfff" stroke-width="2" marker-end="url(#windArr)" opacity=".8"><path d="M82 145H510"/><path d="M82 190H510"/><path d="M82 235H510"/></g>
+        <path d="M185 226Q205 220 245 202L283 169Q301 154 342 154H393Q423 157 447 190L475 205L482 227H447Q442 206 419 206Q396 206 391 230H270Q265 206 242 206Q220 206 215 230H190Z" fill="#8fcce8" stroke="#e0f6ff" stroke-width="2.5"/><path d="M290 171Q307 159 342 159H390Q415 161 435 188H300Z" fill="#143b58" stroke="#a9eaff" stroke-width="2"/><circle cx="242" cy="228" r="19" fill="#071321" stroke="#d4f4ff" stroke-width="3"/><circle cx="419" cy="228" r="19" fill="#071321" stroke="#d4f4ff" stroke-width="3"/><path d="M333 232V291H361V232" fill="none" stroke="#ffd58c" stroke-width="3"/><rect x="320" y="290" width="54" height="14" rx="5" fill="#ffd58c"/><text x="386" y="300" fill="#ffdfa7" font-size="13">Balance / capteur</text><text x="76" y="55" fill="#a8edff" font-size="14" font-weight="800">FLUX D’AIR CONTRÔLÉ</text>
+      </svg>
+    </div>
+  </div>
+  <div class="source-note"><span>Matériel disponible : notice de la soufflerie et brochure de l’imprimante 3D.</span><span>18 / 21</span></div>
+</section>
+<!-- 19 -->
+<section class="slide" data-title="Comparer les résultats">
+  <div class="kicker">18 / Étape 4 — Analyse des mesures</div><h2>Comparer la simulation et <span class="cyan">l’expérience</span></h2>
+  <p class="lead">Une simulation est un modèle numérique de la réalité. L’essai en soufflerie permet de confronter ce modèle à une mesure physique.</p>
+  <div class="glass card">
+    <div class="eyebrow">Tableau de relevés expérimentaux</div>
+    <div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Profil testé</th><th>Force simulée (N)</th><th>Force mesurée (N)</th><th>Cx simulation</th><th>Cx expérimental</th></tr></thead><tbody><tr><td>Origine</td><td>À renseigner</td><td>À mesurer</td><td>À calculer</td><td>À calculer</td></tr><tr><td>Hatchback optimisé</td><td>À renseigner</td><td>À mesurer</td><td>À calculer</td><td>À calculer</td></tr><tr><td>Fastback optimisé</td><td>À renseigner</td><td>À mesurer</td><td>À calculer</td><td>À calculer</td></tr></tbody></table></div>
+  </div>
+  <div class="grid two">
+    <article class="glass card"><h3>Calculer l’écart relatif</h3><div class="formula" style="margin-top:10px">Écart (%) = |F<sub>exp</sub> − F<sub>sim</sub>| / F<sub>sim</sub> × 100</div><p>Un écart faible indique une meilleure proximité entre les deux forces, mais il faut aussi examiner les incertitudes.</p></article>
+    <article class="glass card"><h3>Expliquer les différences</h3><p>Prendre en compte l’échelle, la qualité de surface, le support, le réglage de la vitesse, le maillage et les hypothèses de simulation.</p></article>
+  </div>
+  <div class="callout">Les mesures ne doivent pas être inventées ou ajustées pour correspondre à la simulation : un écart est un résultat à expliquer.</div>
+  <div class="source-note"><span>Livrable attendu : relevé expérimental des forces et comparaison avec les simulations.</span><span>19 / 21</span></div>
+</section>
+<!-- 20 -->
+<section class="slide" data-title="Calculateur de Cx">
+  <div class="kicker">Outil interactif / À compléter avec vos mesures</div><h2>Calculer vos <span class="cyan">Cx</span> directement</h2>
+  <p class="lead">Saisissez les valeurs issues de SolidWorks ou de la soufflerie. Le calcul se met à jour automatiquement. Les champs sont volontairement vides : aucune mesure n’est inventée.</p>
+  <div class="glass card">
+    <div class="grid three">
+      <div><label class="eyebrow" for="rhoCalc">Masse volumique ρ (kg/m³)</label><input class="data-input" id="rhoCalc" type="number" min="0" step="0.001" placeholder="Ex. : 1,225"></div>
+      <div><label class="eyebrow" for="velocityCalc">Vitesse de l’air (km/h)</label><input class="data-input" id="velocityCalc" type="number" min="0" step="0.1" placeholder="Ex. : 50"></div>
+      <div><label class="eyebrow">Vitesse convertie</label><div class="result-chip" id="velocityMs">— m/s</div></div>
+    </div>
+    <div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>Modèle</th><th>Force de traînée (N)</th><th>Surface frontale (m²)</th><th>Cx calculé</th></tr></thead><tbody>
+      <tr><td>Profil d’origine</td><td><input class="data-input cx-input" id="fOrigin" type="number" min="0" step="0.001" placeholder="Force mesurée"></td><td><input class="data-input cx-input" id="sOrigin" type="number" min="0" step="0.0001" placeholder="Surface"></td><td><span class="result-chip" id="cxOrigin">—</span></td></tr>
+      <tr><td>Hatchback</td><td><input class="data-input cx-input" id="fHatch" type="number" min="0" step="0.001" placeholder="Force mesurée"></td><td><input class="data-input cx-input" id="sHatch" type="number" min="0" step="0.0001" placeholder="Surface"></td><td><span class="result-chip" id="cxHatch">—</span></td></tr>
+      <tr><td>Fastback</td><td><input class="data-input cx-input" id="fFast" type="number" min="0" step="0.001" placeholder="Force mesurée"></td><td><input class="data-input cx-input" id="sFast" type="number" min="0" step="0.0001" placeholder="Surface"></td><td><span class="result-chip" id="cxFast">—</span></td></tr>
+    </tbody></table></div>
+    <p class="small" style="margin-top:12px">Formule utilisée : Cx = F / (0,5 × ρ × (V en m/s)² × S). Vérifiez que la force saisie est bien la traînée, et non la portance.</p>
+  </div>
+  <div class="callout" id="cxInterpretation">Renseignez la masse volumique, la vitesse, la force et la surface frontale pour obtenir les coefficients.</div>
+  <div class="source-note"><span>Calculateur pédagogique intégré au diaporama.</span><span>20 / 21</span></div>
+</section>
+<!-- 21 -->
+<section class="slide" data-title="Conclusion et ressources">
+  <div class="kicker">19 / Étape 5 — Synthèse</div><h2>Conclure avec des <span class="cyan">preuves</span></h2>
+  <p class="lead">Le meilleur profil sera celui qui présente les résultats les plus pertinents dans les conditions définies, tout en respectant les contraintes de conception.</p>
+  <div class="grid two" style="flex:1">
+    <article class="glass card"><h3>1. Comparer les Cx</h3><p>Le coefficient le plus faible indique une meilleure performance aérodynamique de forme dans les mêmes conditions de référence.</p></article>
+    <article class="glass card"><h3>2. Regarder la force réelle</h3><p>Comparer aussi le produit Cx × S et la force mesurée : la surface frontale compte autant que le coefficient pour la traînée totale.</p></article>
+    <article class="glass card"><h3>3. Vérifier la soufflerie</h3><p>Présenter les résultats physiques, les écarts avec la simulation et les raisons possibles de ces écarts.</p></article>
+    <article class="glass card"><h3>4. Justifier le choix</h3><p>Expliquer pourquoi le profil retenu est le meilleur compromis entre aérodynamisme, stabilité, fonction et contraintes du projet.</p></article>
+  </div>
+  <div class="callout">Conclusion à compléter après les essais : « Le profil … est le plus performant dans nos conditions, car … Les mesures montrent … et les limites de notre étude sont … »</div>
+  <div class="source-note"><span>La conclusion doit s’appuyer sur vos propres calculs, simulations et mesures.</span><span>21 / 22</span></div>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-title="Ressources du projet">
+  <div class="kicker">20 / Documents de référence</div><h2>Les ressources pour <span class="cyan">réaliser le projet</span></h2>
+  <p class="lead">Les liens ci-dessous reprennent les documents et fichiers mis à disposition dans l’espace de travail du projet. Ils permettent de retrouver les consignes, les modèles 3D et les notices du matériel.</p>
+  <div class="source-grid" style="flex:1">
+    <a class="glass source" href="https://victor-hugo-colomiers.mon-ent-occitanie.fr/lectureFichierServicesPedagogiques.do?ID_RESSOURCE=7474466&amp;DISPOSITION=ATTACHMENT" target="_blank" rel="noopener"><div class="source-icon">PDF</div><div><strong>Document de travail — Concours métiers aérodynamicien</strong><span>Consignes du mini-projet, étapes attendues, livrables et critères d’évaluation.</span><em>Télécharger le document ↗</em></div></a>
+    <a class="glass source" href="https://victor-hugo-colomiers.mon-ent-occitanie.fr/lectureFichierServicesPedagogiques.do?ID_RESSOURCE=7474464&amp;DISPOSITION=ATTACHMENT" target="_blank" rel="noopener"><div class="source-icon">DES</div><div><strong>CI — Le design automobile</strong><span>Support de recherche documentaire sur l’histoire du design automobile et l’aérodynamisme.</span><em>Télécharger le cours ↗</em></div></a>
+    <div class="glass source"><div class="source-icon">3D</div><div><strong>Modèles 3D du projet</strong><span>Fichiers de départ à importer dans SolidWorks.</span><em><a href="https://victor-hugo-colomiers.mon-ent-occitanie.fr/lectureFichierServicesPedagogiques.do?ID_RESSOURCE=7500111&amp;DISPOSITION=ATTACHMENT" target="_blank" rel="noopener">Profil fastback ↗</a> · <a href="https://victor-hugo-colomiers.mon-ent-occitanie.fr/lectureFichierServicesPedagogiques.do?ID_RESSOURCE=7500112&amp;DISPOSITION=ATTACHMENT" target="_blank" rel="noopener">Profil hatchback ↗</a> · <a href="https://victor-hugo-colomiers.mon-ent-occitanie.fr/lectureFichierServicesPedagogiques.do?ID_RESSOURCE=7500113&amp;DISPOSITION=ATTACHMENT" target="_blank" rel="noopener">Profil origine ↗</a></em></div></div>
+    <a class="glass source" href="https://victor-hugo-colomiers.mon-ent-occitanie.fr/lectureFichierServicesPedagogiques.do?ID_RESSOURCE=7488600&amp;DISPOSITION=ATTACHMENT" target="_blank" rel="noopener"><div class="source-icon">AIR</div><div><strong>Notice de la soufflerie</strong><span>Notice du matériel utilisé pour les essais expérimentaux.</span><em>Télécharger la notice ↗</em></div></a>
+    <a class="glass source" href="https://victor-hugo-colomiers.mon-ent-occitanie.fr/lectureFichierServicesPedagogiques.do?ID_RESSOURCE=7488601&amp;DISPOSITION=ATTACHMENT" target="_blank" rel="noopener"><div class="source-icon">3DP</div><div><strong>Brochure de l’imprimante 3D</strong><span>Informations sur l’impression des maquettes et le matériel disponible.</span><em>Télécharger la brochure ↗</em></div></a>
+    <div class="glass source"><div class="source-icon">DOC</div><div><strong>Ressources complémentaires</strong><span>Supports complémentaires pour approfondir le Cx et le métier du design automobile.</span><em><a href="https://victor-hugo-colomiers.mon-ent-occitanie.fr/lectureFichierServicesPedagogiques.do?ID_RESSOURCE=6014520&amp;DISPOSITION=ATTACHMENT" target="_blank" rel="noopener">Vidéo — Calcul de Cx ↗</a> · <a href="https://victor-hugo-colomiers.mon-ent-occitanie.fr/lectureFichierServicesPedagogiques.do?ID_RESSOURCE=6014521&amp;DISPOSITION=ATTACHMENT" target="_blank" rel="noopener">PDF — F1 ↗</a> · <a href="https://victor-hugo-colomiers.mon-ent-occitanie.fr/lectureFichierServicesPedagogiques.do?ID_RESSOURCE=7474465&amp;DISPOSITION=ATTACHMENT" target="_blank" rel="noopener">Vidéo — Styliste automobile ↗</a></em></div></div>
+  </div>
+  <div class="source-note"><span>Les liens pointent vers les ressources de l’ENT du lycée.</span><span>22 / 22</span></div>
+</section>
+
+</main>
+<div class="bottom-nav" aria-label="Navigation du diaporama">
+  <div class="nav-left"><button class="nav-btn" id="prev" aria-label="Diapositive précédente" title="Précédent">‹</button><button class="nav-btn" id="next" aria-label="Diapositive suivante" title="Suivant">›</button></div>
+  <div class="progress-wrap"><div class="dots" id="dots"></div><div class="progress"><span id="progressFill"></span></div><div class="counter" id="counter">01 / 22</div></div>
+  <div class="nav-right"><button class="nav-btn" id="fullscreen" aria-label="Plein écran" title="Plein écran (F)">⛶</button><button class="nav-btn" id="print" aria-label="Imprimer ou exporter en PDF" title="Imprimer / PDF (P)">⤓</button></div>
+</div>
+<script>
+(()=>{
+ const slides=[...document.querySelectorAll('.slide')];
+ const prev=document.getElementById('prev'),next=document.getElementById('next'),counter=document.getElementById('counter'),fill=document.getElementById('progressFill'),dots=document.getElementById('dots');
+ let index=0,touchX=0,touchY=0;
+ slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Aller à la diapositive '+(i+1)+' : '+(s.dataset.title||''));b.addEventListener('click',()=>show(i));dots.appendChild(b)});
+ function show(n){index=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>{s.classList.toggle('active',i===index);if(i===index)s.scrollTop=0});[...dots.children].forEach((d,i)=>d.classList.toggle('active',i===index));counter.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');fill.style.width=((index+1)/slides.length*100)+'%';prev.disabled=index===0;next.disabled=index===slides.length-1;document.title=(slides[index].dataset.title||'Présentation')+' — Concours métiers aérodynamicien'}
+ prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));
+ document.addEventListener('keydown',e=>{const tag=(e.target&&e.target.tagName||'').toLowerCase();if(['input','textarea','select'].includes(tag))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(index+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}else if(e.key==='Home'){show(0)}else if(e.key==='End'){show(slides.length-1)}else if(e.key.toLowerCase()==='f'){toggleFullscreen()}else if(e.key.toLowerCase()==='p'){window.print()}});
+ const stage=document.getElementById('stage');stage.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].screenX;touchY=e.changedTouches[0].screenY},{passive:true});stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchX,dy=e.changedTouches[0].screenY-touchY;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25)show(index+(dx<0?1:-1))},{passive:true});
+ async function toggleFullscreen(){try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){}}
+ document.getElementById('fullscreen').addEventListener('click',toggleFullscreen);document.getElementById('print').addEventListener('click',()=>window.print());
+ const fmt=(n,d=2)=>Number(n).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+ const calcIds=['rhoCalc','velocityCalc','fOrigin','sOrigin','fHatch','sHatch','fFast','sFast'];
+ function calculateCx(){
+   const rho=Number(document.getElementById('rhoCalc').value),vKmh=Number(document.getElementById('velocityCalc').value),v=vKmh/3.6;
+   document.getElementById('velocityMs').textContent=(vKmh>0?fmt(v,2)+' m/s':'— m/s');
+   const validBase=rho>0&&v>0;
+   const models=[['Origin','fOrigin','sOrigin','cxOrigin'],['Hatch','fHatch','sHatch','cxHatch'],['Fast','fFast','sFast','cxFast']];
+   const found=[];
+   models.forEach(([name,fId,sId,outId])=>{const F=Number(document.getElementById(fId).value),S=Number(document.getElementById(sId).value);let cx=null;if(validBase&&F>0&&S>0)cx=F/(.5*rho*v*v*S);document.getElementById(outId).textContent=(cx!==null&&Number.isFinite(cx))?fmt(cx,3):'—';if(cx!==null&&Number.isFinite(cx))found.push({name,cx})});
+   const note=document.getElementById('cxInterpretation');
+   if(found.length===0){note.textContent='Renseignez la masse volumique, la vitesse, la force et la surface frontale pour obtenir les coefficients.';return}
+   if(found.length===1){note.textContent=found[0].name+' : Cx = '+fmt(found[0].cx,3)+'. Ajoutez les autres profils pour comparer les résultats.';return}
+   found.sort((a,b)=>a.cx-b.cx);note.textContent='Parmi les profils renseignés, le Cx le plus faible est celui du modèle '+found[0].name+' ('+fmt(found[0].cx,3)+'). Vérifiez aussi les surfaces frontales et les forces avant de conclure sur la traînée totale.';
+ }
+ calcIds.forEach(id=>document.getElementById(id).addEventListener('input',calculateCx));
+ show(0);calculateCx();
+})();
+</script>
+</body>
+</html>
