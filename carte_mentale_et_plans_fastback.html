@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#263238">
+<title>Carte mentale de l’aérodynamisme · Plans Fastback F-01</title>
+<style>
+:root{
+  --bg:#263238;--bg-deep:#202b30;--panel:#fff;--ink:#1f2930;--muted:#aeb9bd;
+  --lime:#9cff79;--lime-dark:#5cbd49;--paper:#f5f7f3;--line:#c9d2d0;--soft:#e9efea;
+  --shadow:0 18px 42px rgba(0,0,0,.2);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#f7f9f8;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.1;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 85%,transparent);z-index:-1}
+header{padding:24px clamp(18px,4vw,64px);display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(255,255,255,.12);background:rgba(20,29,33,.42);backdrop-filter:blur(12px);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:11px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:850;color:#dce5e1}
+.brand-mark{width:12px;height:12px;border-radius:50%;background:var(--lime);box-shadow:0 0 16px rgba(156,255,121,.7)}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a,.action{color:#f5f8f6;text-decoration:none;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 14px;font-size:12px;font-weight:750;background:rgba(255,255,255,.055);cursor:pointer;transition:.2s}
+nav a:hover,.action:hover{border-color:var(--lime);color:var(--lime);transform:translateY(-1px)}
+main{max-width:1450px;margin:auto;padding:clamp(22px,4vw,54px)}
+section{scroll-margin-top:100px;margin-bottom:62px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--lime);font-size:11px;font-weight:850;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+.eyebrow:before{content:"";width:25px;height:2px;background:var(--lime)}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(38px,6.4vw,82px);line-height:.98;letter-spacing:-.055em;max-width:1000px;margin-bottom:18px;font-weight:850}
+h1 span,h2 span{color:var(--lime)}
+h2{font-size:clamp(29px,4vw,48px);letter-spacing:-.045em;line-height:1.05;margin-bottom:13px}
+h3{font-size:17px;line-height:1.18;margin-bottom:8px}
+.lead{font-size:clamp(15px,1.35vw,19px);color:#d8e1de;max-width:900px;margin-bottom:26px}
+.hero{padding:clamp(28px,5vw,68px) 0 30px}
+.hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}
+.pill{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#d8e2de;border-radius:999px;padding:8px 13px;font-size:11px;font-weight:700}
+/* MIND MAP */
+.map-shell{background:#2c383e;border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:clamp(14px,2.4vw,30px);box-shadow:var(--shadow);overflow:hidden}
+.map-title{font-size:clamp(27px,4.2vw,54px);line-height:1.04;letter-spacing:-.04em;font-weight:900;text-align:center;margin:0 0 22px;color:#f8faf8}
+.map-title span{color:var(--lime)}
+.map-canvas{display:grid;grid-template-columns:minmax(0,1fr) 245px minmax(0,1fr);grid-template-rows:repeat(4,minmax(125px,auto));align-items:center;gap:10px 0;position:relative;min-height:570px;padding:10px 0}
+.central-node{grid-column:2;grid-row:2/4;z-index:3;justify-self:center;align-self:center;width:220px;min-height:88px;padding:14px 12px;display:grid;place-items:center;text-align:center;background:#2c383e;border:6px solid var(--lime);color:#fff;font-size:20px;line-height:1.1;font-weight:900;letter-spacing:-.02em;clip-path:polygon(5% 8%,50% 0,95% 8%,95% 92%,50% 100%,5% 92%);filter:drop-shadow(0 0 10px rgba(156,255,121,.16))}
+.branch{display:flex;align-items:center;gap:14px;min-width:0;position:relative;z-index:2}
+.branch.left{grid-column:1;justify-content:flex-end}
+.branch.right{grid-column:3;justify-content:flex-start}
+.branch.left .node{order:2}.branch.left .branch-card{order:1;text-align:right}
+.branch.right .node{order:1}.branch.right .branch-card{order:2;text-align:left}
+.node{width:78px;height:78px;flex:0 0 78px;border:6px solid var(--lime);border-radius:50%;display:grid;place-items:center;color:white;font-size:23px;font-weight:900;background:#2c383e;box-shadow:0 0 0 5px rgba(156,255,121,.035)}
+.branch-card{background:var(--panel);color:var(--ink);border-radius:14px;padding:16px 18px;width:min(100%,330px);box-shadow:0 9px 24px rgba(0,0,0,.12)}
+.branch-card h3{font-size:15px;text-decoration:underline;text-decoration-color:#75817b;text-underline-offset:3px;margin:0 0 7px}
+.branch-card ul{margin:0;padding:0;list-style:none;font-size:13px;line-height:1.43;color:#303b40}
+.branch-card li:before{content:"– ";color:#4b9e3b;font-weight:900}
+.branch.left .branch-card{margin-left:auto}
+.branch.left:after{content:"";position:absolute;right:-1px;top:50%;width:70px;border-top:2px dashed rgba(235,244,238,.72);transform:translateX(100%);z-index:-1}
+.branch.right:before{content:"";position:absolute;left:-1px;top:50%;width:70px;border-top:2px dashed rgba(235,244,238,.72);transform:translateX(-100%);z-index:-1}
+.b1{grid-row:1}.b2{grid-row:2}.b3{grid-row:3}.b4{grid-row:4}
+.map-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.14);margin-top:12px;padding-top:14px;color:#bac7c3;font-size:11px}
+.lime-dot{display:inline-block;width:8px;height:8px;background:var(--lime);border-radius:50%;margin-right:7px}
+/* INFO BAND */
+.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:16px}
+.info-card{padding:19px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.055);border-radius:19px}
+.info-card .symbol{font-size:25px;color:var(--lime);font-weight:900;margin-bottom:8px}
+.info-card h3{margin-bottom:7px}.info-card p{color:#c4cfcb;font-size:13px;margin:0}
+.formula-box{margin-top:15px;padding:22px;border-radius:20px;background:#1f2b30;border:1px solid rgba(156,255,121,.38);text-align:center}
+.formula{font-size:clamp(25px,4vw,42px);font-weight:900;letter-spacing:-.04em;color:#fff}
+.formula span{color:var(--lime)}
+.formula-note{font-size:12px;color:#b9c7c1;margin-top:8px}
+/* DESIGN CHOICE */
+.choice-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch}
+.panel{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.055);border-radius:22px;padding:clamp(18px,2.2vw,27px)}
+.panel p{color:#cfdbd6;font-size:14px}
+.checks{display:grid;gap:10px;margin-top:16px}
+.check{display:flex;gap:11px;align-items:flex-start;color:#dbe5e0;font-size:13px}
+.check b{color:var(--lime);font-size:16px;line-height:1}
+.concept-sketch{background:#f4f6f2;border-radius:18px;padding:12px;display:flex;align-items:center;justify-content:center;min-height:245px}
+.concept-sketch svg{width:100%;height:auto;max-height:300px}
+/* DRAWINGS */
+.plan-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:19px}
+.plan-label{border:1px solid rgba(156,255,121,.45);color:var(--lime);border-radius:999px;padding:8px 12px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.plan-warning{padding:13px 16px;border-left:3px solid var(--lime);background:rgba(156,255,121,.07);border-radius:0 12px 12px 0;color:#d8e2de;font-size:13px;margin:15px 0 22px}
+.drawings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.drawing-card{background:var(--paper);color:#233037;border-radius:19px;padding:15px 16px 13px;box-shadow:0 12px 28px rgba(0,0,0,.17);overflow:hidden}
+.drawing-card h3{font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 2px;color:#26353b}
+.drawing-card .subtitle{font-size:10px;color:#68757a;margin-bottom:8px}
+.drawing-card svg{display:block;width:100%;height:auto;overflow:visible}
+.drawing-card .caption{font-size:10px;color:#647178;border-top:1px solid #d5ddda;padding-top:8px;margin-top:3px}
+svg .outline{stroke:#243239;stroke-width:3;fill:#dce6e0;stroke-linejoin:round}
+svg .glassline{stroke:#263a42;stroke-width:2;fill:#b8d1c9;stroke-linejoin:round}
+svg .detail{stroke:#29383e;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .accent{stroke:#57ad43;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .dim{stroke:#68777c;stroke-width:1.25;fill:none;stroke-dasharray:4 3}
+svg .dimtext{fill:#4a5a60;font-size:12px;font-weight:700}
+svg .label{fill:#33444a;font-size:11px;font-weight:800;letter-spacing:.04em}
+svg .centerline{stroke:#9ba9a4;stroke-width:1;stroke-dasharray:7 5}
+.spec-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:17px}
+.spec-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:19px;padding:18px}
+.spec-card h3{margin-bottom:12px}
+.spec-table{width:100%;border-collapse:collapse;font-size:12px}
+.spec-table th,.spec-table td{padding:9px 7px;border-bottom:1px solid rgba(255,255,255,.12);text-align:left;vertical-align:top}
+.spec-table th{color:#b7c5bf;font-weight:650;width:48%}
+.spec-table td{color:#f0f5f1}
+.spec-table .to-measure{color:var(--lime);font-weight:800}
+.measure-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.measure-form label{display:grid;gap:5px;color:#becbc5;font-size:11px}
+.measure-form input{width:100%;padding:10px 11px;background:#1d292e;color:white;border:1px solid rgba(255,255,255,.18);border-radius:10px;font:inherit;outline:none}
+.measure-form input:focus{border-color:var(--lime)}
+.result-line{font-size:12px;color:#d7e2dc;margin-top:12px;padding:10px 12px;background:rgba(156,255,121,.07);border-radius:11px}
+.result-line strong{color:var(--lime)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:17px}
+.step{padding:16px;border-radius:16px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12)}
+.step .num{color:var(--lime);font-size:22px;font-weight:900}.step h3{font-size:13px;margin:5px 0}.step p{font-size:11px;color:#bdc9c4;margin:0}
+footer{border-top:1px solid rgba(255,255,255,.12);padding:24px clamp(18px,4vw,64px);color:#9eaca7;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.map-canvas{grid-template-columns:minmax(0,1fr) 180px minmax(0,1fr)}.central-node{width:170px;font-size:16px}.branch{gap:8px}.node{width:62px;height:62px;flex-basis:62px;border-width:5px}.branch-card{padding:13px;width:min(100%,280px)}.branch-card ul{font-size:11px}.branch.left:after{width:52px}.branch.right:before{width:52px}.choice-grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){header{position:relative;align-items:flex-start;flex-direction:column}.map-canvas{display:flex;flex-direction:column;gap:12px;min-height:0}.central-node{order:0;width:100%;min-height:76px;clip-path:none;border-radius:14px;margin:2px 0 5px}.branch,.branch.left,.branch.right{width:100%;justify-content:stretch;gap:10px}.branch.left .node,.branch.right .node{order:0}.branch.left .branch-card,.branch.right .branch-card{order:1;text-align:left;margin:0;flex:1;width:auto}.node{width:48px;height:48px;flex-basis:48px;font-size:16px;border-width:4px}.branch:before,.branch:after{display:none}.branch-card{max-width:none}.branch-card ul{font-size:12px}.info-grid,.drawings-grid,.spec-wrap{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.map-title{text-align:left}.measure-form{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.steps{grid-template-columns:1fr}.measure-form{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#172126}body:before,header,nav,.action{display:none!important}main{max-width:none;padding:0 10mm}.hero{padding-top:10mm}.map-shell,.panel,.info-card,.spec-card,.step{break-inside:avoid}.map-shell{background:#2c383e;print-color-adjust:exact;-webkit-print-color-adjust:exact}.drawing-card{break-inside:avoid;box-shadow:none;border:1px solid #aeb8b3}.drawings-grid{grid-template-columns:1fr 1fr}.plan-warning,.formula-box{print-color-adjust:exact;-webkit-print-color-adjust:exact}section{break-inside:avoid;margin-bottom:12mm}footer{color:#444}a{color:inherit}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="brand-mark"></span> STI2D · Projet aérodynamique</div>
+  <nav aria-label="Navigation principale">
+    <a href="#carte">Carte mentale</a>
+    <a href="#choix">Voiture choisie</a>
+    <a href="#plans">Plans techniques</a>
+    <a href="#cotes">Cotes à relever</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">Document de synthèse · Première STI2D</div>
+    <h1>Comprendre l’air.<br><span>Maîtriser la forme.</span></h1>
+    <p class="lead">Carte mentale de l’aérodynamisme, puis proposition de conception d’une voiture Fastback destinée à être modélisée, simulée et testée en soufflerie.</p>
+    <div class="hero-meta">
+      <span class="pill">Carte mentale enrichie</span>
+      <span class="pill">Choix : Fastback F-01</span>
+      <span class="pill">4 vues techniques</span>
+      <span class="pill">Support modifiable en HTML</span>
+    </div>
+  </section>
+
+  <section id="carte">
+    <div class="eyebrow">01 / Recherche documentaire</div>
+    <h2>Carte mentale de <span>l’aérodynamisme</span></h2>
+    <p class="lead">Les sept branches reprennent les thèmes de ta carte. Quelques notions importantes ont été ajoutées et les termes ont été précisés pour éviter les confusions.</p>
+    <div class="map-shell">
+      <h2 class="map-title">Carte mentale de <span>l’aérodynamisme</span></h2>
+      <div class="map-canvas">
+        <article class="branch left b2">
+          <div class="branch-card"><h3>Les avantages</h3><ul><li>Moins de résistance à l’avancement</li><li>Consommation ou énergie réduite</li><li>Meilleure stabilité si les forces sont maîtrisées</li><li>Bruit aérodynamique parfois réduit</li></ul></div>
+          <div class="node">4</div>
+        </article>
+        <article class="branch left b3">
+          <div class="branch-card"><h3>Les équipements</h3><ul><li>Aileron : crée de l’appui selon sa forme</li><li>Diffuseur : organise l’écoulement sous l’arrière</li><li>Jupe / fond plat : limite les perturbations</li><li>Spoiler : contrôle le décollement de l’air</li></ul></div>
+          <div class="node">5</div>
+        </article>
+        <article class="branch left b4">
+          <div class="branch-card"><h3>Les facteurs</h3><ul><li>Vitesse relative de l’air</li><li>Surface frontale du véhicule</li><li>Forme et coefficient Cx</li><li>Masse volumique de l’air</li><li>Vent latéral et turbulences</li></ul></div>
+          <div class="node">6</div>
+        </article>
+        <div class="central-node">L’AÉRODYNAMISME</div>
+        <article class="branch right b1">
+          <div class="node">1</div>
+          <div class="branch-card"><h3>La traînée</h3><ul><li>Résistance de l’air opposée au mouvement</li><li>Freine le véhicule et demande de l’énergie</li><li>Dépend de V², de S et du Cx</li><li>Force longitudinale Fx ou F<sub>D</sub></li></ul></div>
+        </article>
+        <article class="branch right b2">
+          <div class="node">2</div>
+          <div class="branch-card"><h3>La forme</h3><ul><li>Avant arrondi et progressif</li><li>Toit et vitrage bien raccordés</li><li>Arrière profilé pour maîtriser le sillage</li><li>Dessous de caisse aussi important</li></ul></div>
+        </article>
+        <article class="branch right b3">
+          <div class="node">3</div>
+          <div class="branch-card"><h3>Les forces de l’air</h3><ul><li>Traînée Fx : s’oppose à l’avancement</li><li>Portance Fz : tend à soulever</li><li>Déportance : force vers le sol</li><li>Force latérale Fy : vent de côté</li></ul></div>
+        </article>
+        <article class="branch right b4">
+          <div class="node">7</div>
+          <div class="branch-card"><h3>Les silhouettes</h3><ul><li>Fastback : toit incliné et prolongé vers l’arrière</li><li>Hatchback : hayon arrière, souvent plus vertical</li><li>Notchback : coffre séparé en trois volumes</li><li>La forme seule ne garantit pas le meilleur Cx</li></ul></div>
+        </article>
+      </div>
+      <div class="map-caption"><span><i class="lime-dot"></i>Les cercles numérotés relient les idées principales au thème central.</span><span>Schéma de synthèse pour le livrable de recherche documentaire.</span></div>
+    </div>
+
+    <div class="info-grid">
+      <article class="info-card"><div class="symbol">01</div><h3>Les composantes de la traînée</h3><p>Elle provient principalement des différences de pression autour du véhicule, des frottements de l’air sur les surfaces et des perturbations de l’écoulement. Les entrées d’air peuvent aussi créer des pertes.</p></article>
+      <article class="info-card"><div class="symbol">02</div><h3>Le coefficient Cx</h3><p>Le Cx est sans unité. Il caractérise la traînée liée à la forme, mais ne suffit pas à lui seul : il faut également connaître la surface frontale S.</p></article>
+      <article class="info-card"><div class="symbol">03</div><h3>La vitesse est déterminante</h3><p>À conditions identiques, si la vitesse relative de l’air double, la force de traînée est multipliée par quatre, car la vitesse intervient au carré.</p></article>
+    </div>
+    <div class="formula-box">
+      <div class="eyebrow" style="justify-content:center;margin-bottom:6px">Équation de la traînée aérodynamique</div>
+      <div class="formula">F<sub>D</sub> = <span>½</span> · ρ · V² · S · C<sub>x</sub></div>
+      <div class="formula-note">F<sub>D</sub> en newtons (N) · ρ en kg/m³ · V en m/s · S en m² · Cx sans unité</div>
+    </div>
+  </section>
+
+  <section id="choix">
+    <div class="eyebrow">02 / Choix de conception</div>
+    <h2>La voiture retenue : <span>Fastback F-01</span></h2>
+    <p class="lead">Pour la suite du projet, le modèle proposé est un profil Fastback : une carrosserie dont le toit descend progressivement vers l’arrière.</p>
+    <div class="choice-grid">
+      <div class="panel">
+        <h3>Pourquoi choisir un Fastback ?</h3>
+        <p>Cette silhouette permet d’étudier l’influence de la pente du toit et de la forme arrière sur le décollement de l’air et sur le sillage. Elle constitue une bonne base pour réaliser plusieurs versions dans SolidWorks Flow Simulation.</p>
+        <div class="checks">
+          <div class="check"><b>✓</b><span><strong>Toit plongeant :</strong> transition continue entre le pavillon et l’arrière.</span></div>
+          <div class="check"><b>✓</b><span><strong>Arrière étudié :</strong> chercher à limiter un décollement trop brutal et les turbulences du sillage.</span></div>
+          <div class="check"><b>✓</b><span><strong>Avant arrondi :</strong> guider l’air autour du capot et des côtés.</span></div>
+          <div class="check"><b>✓</b><span><strong>Fond inférieur régulier :</strong> réduire les obstacles et les perturbations sous la voiture.</span></div>
+          <div class="check"><b>✓</b><span><strong>Évolutions comparables :</strong> tester ensuite un petit spoiler ou un diffuseur, sans les ajouter dès la première version.</span></div>
+        </div>
+      </div>
+      <div class="concept-sketch" aria-label="Croquis conceptuel d'une voiture fastback">
+        <svg viewBox="0 0 720 300" role="img" aria-label="Voiture Fastback F-01 vue de profil">
+          <defs><linearGradient id="paint" x1="0" x2="1"><stop stop-color="#b9cbc2"/><stop offset=".55" stop-color="#edf3ed"/><stop offset="1" stop-color="#9fb7aa"/></linearGradient></defs>
+          <path d="M55 203 Q92 190 148 176 L221 108 Q250 79 316 78 L380 78 Q462 82 548 162 L628 180 Q654 188 664 211 L651 225 L580 229 Q573 185 528 185 Q483 185 476 230 L222 230 Q214 185 169 185 Q124 185 116 228 L67 222Z" fill="url(#paint)" stroke="#26373c" stroke-width="4"/>
+          <path d="M238 112 Q266 91 318 91 L376 91 Q449 96 521 164 L272 164Z" fill="#8aa99d" stroke="#26373c" stroke-width="3"/>
+          <path d="M390 94 Q450 108 521 164" fill="none" stroke="#65b94c" stroke-width="4"/>
+          <path d="M63 202 Q15 202 8 202 M660 206 Q700 206 714 206" stroke="#65b94c" stroke-width="3" stroke-dasharray="9 7" fill="none"/>
+          <circle cx="169" cy="226" r="37" fill="#263238" stroke="#eff4ef" stroke-width="8"/><circle cx="528" cy="226" r="37" fill="#263238" stroke="#eff4ef" stroke-width="8"/>
+          <path d="M290 167 L290 190 M420 167 L420 190" stroke="#26373c" stroke-width="2"/>
+          <text x="360" y="34" text-anchor="middle" fill="#355046" font-size="17" font-weight="800">TOIT PLONGEANT</text>
+          <path d="M360 43 L390 90" stroke="#65b94c" stroke-width="2" fill="none"/>
+          <text x="605" y="130" fill="#355046" font-size="15" font-weight="800">ARRIÈRE FUYANT</text>
+          <path d="M600 137 L555 164" stroke="#65b94c" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+    </div>
+    <div class="plan-warning"><strong>Important :</strong> le Fastback F-01 est une proposition de forme à adapter au bloc CAO fourni par le professeur. Les dessins qui suivent définissent l’intention de conception, mais ne remplacent pas les cotes exactes du fichier SolidWorks d’origine.</div>
+  </section>
+
+  <section id="plans">
+    <div class="plan-head">
+      <div>
+        <div class="eyebrow">03 / Dossier de définition</div>
+        <h2>Plans techniques — <span>Fastback F-01</span></h2>
+        <p class="lead" style="margin-bottom:0">Quatre vues orthogonales pour préparer la modélisation 3D et contrôler la cohérence de la carrosserie.</p>
+      </div>
+      <span class="plan-label">Version conceptuelle · non cotée</span>
+    </div>
+    <div class="drawings-grid">
+      <article class="drawing-card">
+        <h3>01 — Vue de profil</h3><div class="subtitle">Élévation latérale · côté gauche · avant à gauche</div>
+        <svg viewBox="0 0 760 340" role="img" aria-label="Plan technique de profil du véhicule Fastback">
+          <defs><marker id="arrSide" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#58696e" stroke-width="1"/></marker></defs>
+          <path class="centerline" d="M35 263H725"/>
+          <path class="outline" d="M72 225 Q91 211 148 198 L216 125 Q242 98 296 96 L365 96 Q447 102 539 179 L645 198 Q670 204 685 228 L675 242 L594 245 Q588 192 535 192 Q482 192 474 247 L229 247 Q221 192 167 192 Q113 192 105 245 L78 240Z"/>
+          <path class="glassline" d="M234 128 Q256 108 299 108 L363 108 Q437 114 510 176 L266 176Z"/>
+          <path class="detail" d="M382 111L390 176 M510 176L539 179 M72 225L685 225 M265 177L265 195 M468 179L468 196"/>
+          <path class="accent" d="M390 111 Q452 124 510 176"/>
+          <circle cx="167" cy="244" r="39" fill="#263238" stroke="#34474c" stroke-width="4"/><circle cx="167" cy="244" r="18" fill="#d5e0d9" stroke="#34474c" stroke-width="3"/>
+          <circle cx="535" cy="244" r="39" fill="#263238" stroke="#34474c" stroke-width="4"/><circle cx="535" cy="244" r="18" fill="#d5e0d9" stroke="#34474c" stroke-width="3"/>
+          <path class="dim" d="M72 285V310 M685 285V310 M72 300H685" marker-start="url(#arrSide)" marker-end="url(#arrSide)"/><text class="dimtext" x="378" y="294" text-anchor="middle">L — longueur hors-tout à relever</text>
+          <path class="dim" d="M167 267V280 M535 267V280 M167 274H535" marker-start="url(#arrSide)" marker-end="url(#arrSide)"/><text class="dimtext" x="351" y="269" text-anchor="middle">E — empattement</text>
+          <path class="dim" d="M710 96H730 M710 247H730 M720 96V247" marker-start="url(#arrSide)" marker-end="url(#arrSide)"/><text class="dimtext" x="735" y="171" transform="rotate(90 735 171)" text-anchor="middle">H — hauteur</text>
+          <text class="label" x="81" y="75">AVANT</text><text class="label" x="618" y="75">ARRIÈRE FASTBACK</text>
+          <path class="accent" d="M140 84L160 105 M600 85L552 155"/>
+        </svg>
+        <div class="caption">Points à contrôler : inclinaison du pare-brise, continuité du pavillon, pente du hayon, dégagement des roues et garde au sol.</div>
+      </article>
+      <article class="drawing-card">
+        <h3>02 — Vue de dessus</h3><div class="subtitle">Plan horizontal · avant à gauche</div>
+        <svg viewBox="0 0 760 340" role="img" aria-label="Plan technique de dessus du véhicule Fastback">
+          <defs><marker id="arrTop" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#58696e" stroke-width="1"/></marker></defs>
+          <path class="centerline" d="M55 170H705"/>
+          <path class="outline" d="M78 170 Q81 128 112 107 Q145 83 225 78 L498 78 Q599 82 664 127 Q690 147 690 170 Q690 193 664 213 Q599 258 498 262 L225 262 Q145 257 112 233 Q81 212 78 170Z"/>
+          <path class="glassline" d="M224 97 Q286 90 410 92 Q493 94 575 133 L575 207 Q493 246 410 248 Q286 250 224 243 L190 211 L190 129Z"/>
+          <path class="detail" d="M185 92 Q168 170 185 248 M580 126Q610 170 580 214 M78 170H690"/>
+          <path class="accent" d="M475 96 Q554 111 624 153 M475 244 Q554 229 624 187"/>
+          <path class="detail" d="M132 100Q105 126 108 151 M132 240Q105 214 108 189 M621 104Q664 132 665 151 M621 236Q664 208 665 189"/>
+          <path class="dim" d="M78 45V62 M690 45V62 M78 54H690" marker-start="url(#arrTop)" marker-end="url(#arrTop)"/><text class="dimtext" x="384" y="46" text-anchor="middle">L — longueur</text>
+          <path class="dim" d="M713 78H731 M713 262H731 M722 78V262" marker-start="url(#arrTop)" marker-end="url(#arrTop)"/><text class="dimtext" x="741" y="170" transform="rotate(90 741 170)" text-anchor="middle">l — largeur maximale</text>
+          <text class="label" x="90" y="294">NEZ ARRONDI</text><text class="label" x="558" y="294">ARRIÈRE RESSERRÉ</text>
+        </svg>
+        <div class="caption">La vue de dessus permet de vérifier la symétrie, la largeur maximale, le rétrécissement arrière et l’alignement des roues.</div>
+      </article>
+      <article class="drawing-card">
+        <h3>03 — Vue de face</h3><div class="subtitle">Élévation avant · axe de symétrie vertical</div>
+        <svg viewBox="0 0 760 340" role="img" aria-label="Plan technique de face du véhicule Fastback">
+          <defs><marker id="arrFront" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#58696e" stroke-width="1"/></marker></defs>
+          <path class="centerline" d="M380 42V293"/>
+          <path class="outline" d="M165 240 Q162 211 177 184 L205 136 Q228 103 280 92 Q380 73 480 92 Q532 103 555 136 L583 184 Q598 211 595 240 L570 255 H190Z"/>
+          <path class="glassline" d="M231 139 Q250 108 287 103 Q380 84 473 103 Q510 108 529 139 L548 177 H212Z"/>
+          <path class="detail" d="M215 184H545 M250 184L237 211 M510 184L523 211 M290 239H470"/>
+          <path class="accent" d="M215 178H545"/>
+          <path class="detail" d="M182 212H226L237 240H177Z M534 240L545 212H589L594 240Z"/>
+          <path class="detail" d="M270 218H490 M285 228H475"/>
+          <path class="dim" d="M165 274V305 M595 274V305 M165 293H595" marker-start="url(#arrFront)" marker-end="url(#arrFront)"/><text class="dimtext" x="380" y="286" text-anchor="middle">l — largeur maximale</text>
+          <path class="dim" d="M625 92H649 M625 255H649 M637 92V255" marker-start="url(#arrFront)" marker-end="url(#arrFront)"/><text class="dimtext" x="656" y="174" transform="rotate(90 656 174)" text-anchor="middle">H — hauteur</text>
+          <text class="label" x="380" y="62" text-anchor="middle">PARE-BRISE ET TOIT</text>
+          <text class="label" x="380" y="324" text-anchor="middle">FACE AVANT · CALANDRE / OUVERTURE DE REFROIDISSEMENT</text>
+        </svg>
+        <div class="caption">La surface frontale S se mesure sur la projection de face. Une première estimation peut être largeur × hauteur, mais la surface réelle est la projection exacte du contour.</div>
+      </article>
+      <article class="drawing-card">
+        <h3>04 — Vue arrière</h3><div class="subtitle">Élévation arrière · diffuseur proposé en option</div>
+        <svg viewBox="0 0 760 340" role="img" aria-label="Plan technique arrière du véhicule Fastback">
+          <defs><marker id="arrRear" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7" fill="none" stroke="#58696e" stroke-width="1"/></marker></defs>
+          <path class="centerline" d="M380 39V295"/>
+          <path class="outline" d="M178 235 Q172 211 187 182 L211 139 Q242 103 290 94 Q380 79 470 94 Q518 103 549 139 L573 182 Q588 211 582 235 L560 254 H200Z"/>
+          <path class="glassline" d="M228 143 Q254 110 294 105 Q380 89 466 105 Q506 110 532 143 L546 174 H214Z"/>
+          <path class="detail" d="M214 184H546 M218 195H542 M237 215H523"/>
+          <path class="accent" d="M211 186H549"/>
+          <path class="detail" d="M188 204H237L246 233H180Z M523 233L532 204H581L588 233Z"/>
+          <path class="detail" d="M285 241L305 258H455L475 241 M320 258L330 271H430L440 258"/>
+          <path class="accent" d="M305 258H455" stroke-dasharray="5 4"/>
+          <path class="dim" d="M178 280V305 M582 280V305 M178 293H582" marker-start="url(#arrRear)" marker-end="url(#arrRear)"/><text class="dimtext" x="380" y="286" text-anchor="middle">l — largeur maximale</text>
+          <text class="label" x="380" y="63" text-anchor="middle">LUNETTE ARRIÈRE INCLINÉE</text>
+          <text class="label" x="380" y="324" text-anchor="middle">PARE-CHOC · DIFFUSEUR À ÉVALUER EN SIMULATION</text>
+        </svg>
+        <div class="caption">Le diffuseur est une piste d’optimisation et non une performance garantie : sa géométrie doit être testée par simulation puis en soufflerie.</div>
+      </article>
+    </div>
+    <div class="plan-warning"><strong>Lecture des plans :</strong> ces quatre vues représentent le principe de carrosserie Fastback. Elles ne sont pas à l’échelle et ne contiennent volontairement aucune dimension chiffrée, car le bloc d’origine fourni dans le cours doit servir de référence.</div>
+  </section>
+
+  <section id="cotes">
+    <div class="eyebrow">04 / Préparation de la CAO</div>
+    <h2>Les cotes à relever avant <span>SolidWorks</span></h2>
+    <p class="lead">Relever d’abord les dimensions du bloc d’origine, puis conserver les contraintes nécessaires à la comparaison des simulations.</p>
+    <div class="spec-wrap">
+      <div class="spec-card">
+        <h3>Tableau de définition géométrique</h3>
+        <table class="spec-table">
+          <tr><th>Longueur hors-tout</th><td>L <span class="to-measure">— à mesurer</span></td></tr>
+          <tr><th>Largeur maximale</th><td>l <span class="to-measure">— à mesurer</span></td></tr>
+          <tr><th>Hauteur maximale</th><td>H <span class="to-measure">— à mesurer</span></td></tr>
+          <tr><th>Empattement</th><td>E <span class="to-measure">— à mesurer</span></td></tr>
+          <tr><th>Voie avant / arrière</th><td>V<sub>a</sub> / V<sub>r</sub> <span class="to-measure">— à mesurer</span></td></tr>
+          <tr><th>Surface frontale</th><td>S <span class="to-measure">— à calculer / mesurer</span></td></tr>
+          <tr><th>Angle de pente arrière</th><td>α <span class="to-measure">— à définir dans la CAO</span></td></tr>
+        </table>
+      </div>
+      <div class="spec-card">
+        <h3>Calcul rapide de la surface frontale</h3>
+        <p style="font-size:12px;color:#c2cec8">Saisis la largeur et la hauteur mesurées sur le modèle. Le calcul largeur × hauteur donne seulement une approximation rectangulaire.</p>
+        <div class="measure-form">
+          <label>Largeur l (mm)<input type="number" id="widthInput" min="0" step="0.1" placeholder="Ex. : cote mesurée"></label>
+          <label>Hauteur H (mm)<input type="number" id="heightInput" min="0" step="0.1" placeholder="Ex. : cote mesurée"></label>
+        </div>
+        <div class="result-line" id="areaResult">Surface approximative : <strong>— m²</strong>. Entre les deux cotes mesurées.</div>
+        <p style="font-size:11px;color:#9eaca6;margin:10px 0 0">Pour un calcul rigoureux, utiliser la surface projetée réelle dans SolidWorks plutôt que le rectangle englobant.</p>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:17px">
+      <h3>Ordre conseillé pour créer le modèle 3D</h3>
+      <div class="steps">
+        <article class="step"><div class="num">01</div><h3>Importer le bloc</h3><p>Ouvrir le fichier d’origine et relever ses dimensions de référence.</p></article>
+        <article class="step"><div class="num">02</div><h3>Tracer le profil</h3><p>Modifier le toit et la partie arrière pour créer la ligne Fastback.</p></article>
+        <article class="step"><div class="num">03</div><h3>Vérifier la géométrie</h3><p>Contrôler la symétrie, les roues, la surface projetée et les raccordements.</p></article>
+        <article class="step"><div class="num">04</div><h3>Simuler et comparer</h3><p>Garder la même vitesse, le même air et la même méthode pour chaque itération.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">05 / Prochaines étapes du concours</div>
+    <h2>Du plan à la <span>validation</span></h2>
+    <div class="info-grid">
+      <article class="info-card"><div class="symbol">A</div><h3>Simulation numérique</h3><p>Dans SolidWorks Flow Simulation, relever la force de traînée, visualiser les lignes de courant et déterminer la surface frontale.</p></article>
+      <article class="info-card"><div class="symbol">B</div><h3>Prototypage</h3><p>Imprimer la maquette sélectionnée en conservant les mêmes dimensions de référence et une finition comparable.</p></article>
+      <article class="info-card"><div class="symbol">C</div><h3>Essai en soufflerie</h3><p>Mesurer les forces, calculer le Cx expérimental puis comparer les résultats à la simulation en expliquant les écarts.</p></article>
+    </div>
+    <div class="formula-box">
+      <div class="eyebrow" style="justify-content:center">Calcul du coefficient de traînée</div>
+      <div class="formula">C<sub>x</sub> = <span>F<sub>D</sub></span> / (½ · ρ · V² · S)</div>
+      <div class="formula-note">Ne pas confondre la force de traînée F<sub>D</sub> et la force verticale Fz. Utiliser la composante longitudinale mesurée dans l’axe de l’écoulement.</div>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>Projet STI2D · Concours métiers aérodynamicien · Fastback F-01</span>
+  <span>Document de travail — cotes et résultats à compléter à partir des mesures réelles</span>
+</footer>
+<script>
+(() => {
+  const widthInput = document.getElementById('widthInput');
+  const heightInput = document.getElementById('heightInput');
+  const result = document.getElementById('areaResult');
+  const updateArea = () => {
+    const w = Number(widthInput.value);
+    const h = Number(heightInput.value);
+    if (widthInput.value === '' || heightInput.value === '' || w <= 0 || h <= 0) {
+      result.innerHTML = 'Surface approximative : <strong>— m²</strong>. Entre les deux cotes mesurées.';
+      return;
+    }
+    const area = (w * h) / 1000000;
+    result.innerHTML = `Surface rectangulaire approximative : <strong>${area.toFixed(4).replace('.', ',')} m²</strong> (${w.toLocaleString('fr-FR')} × ${h.toLocaleString('fr-FR')} mm).`;
+  };
+  widthInput.addEventListener('input', updateArea);
+  heightInput.addEventListener('input', updateArea);
+})();
+</script>
+</body>
+</html>
